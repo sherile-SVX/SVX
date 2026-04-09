@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SVX · Sovereign 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8860A;--gold-bright:#F0B429;--gold-pale:#FDF6E3;
+  --gold-warm:#E8A020;--gold-deep:#5C3A00;--gold-mid:#D4920A;
+  --gold-border:#E8C870;--bg:#0D0A04;--bg2:#14100A;--bg3:#1C1610;
+  --bg4:#241D12;--bg5:#2E2518;--text:#F5EDD8;--text2:#C4B48A;
+  --text3:#8A7A58;--border:rgba(200,134,10,0.2);--border2:rgba(200,134,10,0.38);
+  --radius:12px;--radius-sm:8px;--success:#2D6A4F;--error:#8B1A1A;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(200,134,10,0.09) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 90% 100%,rgba(200,134,10,0.04) 0%,transparent 50%);pointer-events:none}
+body::after{content:'';position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle 1px at 8% 6%,rgba(240,180,41,0.55) 0%,transparent 1px),radial-gradient(circle 1px at 76% 12%,rgba(240,180,41,0.4) 0%,transparent 1px),radial-gradient(circle 1px at 32% 20%,rgba(240,180,41,0.45) 0%,transparent 1px),radial-gradient(circle 1px at 92% 28%,rgba(240,180,41,0.3) 0%,transparent 1px),radial-gradient(circle 1px at 52% 4%,rgba(240,180,41,0.5) 0%,transparent 1px),radial-gradient(circle 1px at 18% 38%,rgba(240,180,41,0.2) 0%,transparent 1px),radial-gradient(circle 1px at 65% 35%,rgba(240,180,41,0.35) 0%,transparent 1px),radial-gradient(circle 1px at 5% 58%,rgba(240,180,41,0.25) 0%,transparent 1px),radial-gradient(circle 1px at 87% 52%,rgba(240,180,41,0.22) 0%,transparent 1px),radial-gradient(circle 1.5px at 2% 88%,rgba(240,180,41,0.32) 0%,transparent 1.5px),radial-gradient(circle 1px at 72% 82%,rgba(240,180,41,0.28) 0%,transparent 1px);pointer-events:none}
+
+.app{position:relative;z-index:1;max-width:500px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:20px}
+
+/* HEADER */
+.header{text-align:center;padding:22px 20px 14px;border-bottom:0.5px solid var(--border)}
+.sun-svg{animation:pulse 4s ease-in-out infinite;display:block;margin:0 auto 6px}
+@keyframes pulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.brand{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold-bright);letter-spacing:8px}
+.tagline{font-size:9px;color:var(--text3);letter-spacing:4px;margin-top:2px;text-transform:uppercase}
+.today-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(200,134,10,0.1);border:0.5px solid var(--border2);border-radius:20px;padding:3px 11px;font-size:9px;color:var(--text2);letter-spacing:0.5px;margin-top:7px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--gold-bright);animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* NAV */
+.nav{display:flex;background:var(--bg2);border-bottom:0.5px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:none;padding:10px 12px;font-size:10px;font-weight:400;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--text3);white-space:nowrap;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif;transition:color .2s}
+.nb.on{color:var(--gold-bright);border-bottom-color:var(--gold-warm)}
+
+/* SCREENS */
+.scr{display:none;padding:16px;flex:1;animation:fadeIn .3s ease}
+.scr.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.gold-card{background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);border-color:var(--gold-border);position:relative;overflow:hidden}
+.gold-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-border),transparent)}
+.ct{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.cb{font-size:13px;color:var(--text2);line-height:1.7}
+.ch{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--gold-bright);margin-bottom:5px;font-style:italic}
+.sh{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--text2);margin:16px 0 9px;font-style:italic;letter-spacing:.5px}
+.divider{height:0.5px;background:var(--border);margin:14px 0}
+.evol-tag{display:inline-block;background:rgba(200,134,10,.1);border:0.5px solid var(--border2);border-radius:4px;padding:4px 10px;font-size:10px;color:var(--gold);letter-spacing:.5px;margin-top:9px;font-style:italic}
+
+/* FORM */
+.il{font-size:11px;color:var(--text3);display:block;margin-bottom:4px;letter-spacing:.3px}
+.ig{margin-bottom:11px}
+.ir{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select{width:100%;padding:9px 12px;font-size:13px;background:var(--bg4);color:var(--text);border:0.5px solid var(--border2);border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;transition:border-color .2s}
+input:focus,select:focus{outline:none;border-color:var(--gold-warm)}
+select option{background:var(--bg4);color:var(--text)}
+.cta{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:13px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;font-family:'Outfit',sans-serif;transition:opacity .2s;margin-top:4px}
+.cta:hover{opacity:.9}
+.cta:disabled{opacity:.5;cursor:not-allowed}
+.edit-btn{font-size:10px;color:var(--gold);background:none;border:0.5px solid var(--border2);border-radius:20px;padding:4px 10px;cursor:pointer;letter-spacing:.5px;font-family:'Outfit',sans-serif}
+
+/* GEOCODE SUGGESTIONS */
+.geo-wrap{position:relative}
+.geo-suggestions{position:absolute;top:100%;left:0;right:0;background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius-sm);z-index:20;max-height:180px;overflow-y:auto;display:none}
+.geo-suggestions.show{display:block}
+.geo-item{padding:9px 12px;font-size:12px;color:var(--text2);cursor:pointer;border-bottom:0.5px solid var(--border)}
+.geo-item:last-child{border-bottom:none}
+.geo-item:hover{background:rgba(200,134,10,.1);color:var(--text)}
+
+/* CALCULATION STATES */
+.calc-state{text-align:center;padding:30px 16px}
+.calc-spinner{width:40px;height:40px;border:2px solid var(--border);border-top-color:var(--gold-bright);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.calc-text{font-size:13px;color:var(--text2);font-style:italic}
+.error-box{background:rgba(139,26,26,0.15);border:0.5px solid rgba(139,26,26,0.4);border-radius:var(--radius-sm);padding:12px 14px;font-size:12px;color:#F5A0A0;line-height:1.55;margin-top:10px}
+
+/* PLACEMENT GRID */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pc{background:var(--bg4);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 13px;transition:border-color .2s}
+.pc:hover{border-color:var(--border2)}
+.psym{font-size:20px;margin-bottom:3px}
+.ptitle{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.pval{font-size:13px;font-weight:500;color:var(--text);margin:3px 0;line-height:1.3}
+.pdeg{font-size:10px;color:var(--gold);letter-spacing:.3px}
+.pmean{font-size:11px;color:var(--text3);line-height:1.45;margin-top:3px}
+.retro{font-size:9px;color:#F5A0A0;background:rgba(139,26,26,.2);border-radius:3px;padding:1px 5px;margin-left:4px}
+
+/* HOUSE ROWS */
+.h-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.h-row:last-child{border-bottom:none}
+.h-sym{font-size:15px;width:22px}
+.h-name{font-weight:400;color:var(--text);flex:1}
+.h-sign{color:var(--text3);font-size:12px;margin-right:8px}
+.h-badge{font-size:9px;background:rgba(200,134,10,.12);color:var(--gold);padding:3px 8px;border-radius:10px;border:0.5px solid var(--border2);letter-spacing:.3px;white-space:nowrap}
+
+/* INSIGHT BLOCKS */
+.insight-block{border-left:2px solid var(--gold-warm);padding-left:13px;margin-bottom:16px}
+.ib-label{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.ib-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--text);font-style:italic;margin-bottom:5px;line-height:1.3}
+.ib-text{font-size:12px;color:var(--text2);line-height:1.7}
+
+/* PILLS / TABS */
+.pills{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
+.pill{padding:5px 12px;font-size:10px;border:0.5px solid var(--border);border-radius:20px;cursor:pointer;color:var(--text3);background:none;font-family:'Outfit',sans-serif;transition:all .2s;letter-spacing:.3px}
+.pill.on{background:rgba(200,134,10,.1);border-color:var(--gold-border);color:var(--gold-bright)}
+.tab-content{display:none}
+.tab-content.on{display:block}
+
+/* DEPTH TOGGLES */
+.depth-section{margin-bottom:12px}
+.ds-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;user-select:none}
+.ds-icon{width:30px;height:30px;border-radius:50%;background:rgba(200,134,10,.1);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ds-title{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold-bright);font-style:italic}
+.ds-sub{font-size:10px;color:var(--text3)}
+.ds-chevron{margin-left:auto;color:var(--text3);font-size:11px;transition:transform .2s}
+.ds-chevron.open{transform:rotate(180deg)}
+.ds-body{display:none}
+.ds-body.open{display:block}
+
+/* KW CLUSTERS */
+.kw-cluster{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.kw{font-size:10px;padding:3px 9px;border-radius:20px;background:rgba(200,134,10,.08);border:0.5px solid var(--border);color:var(--text2)}
+.kw.hi{background:rgba(200,134,10,.18);border-color:var(--border2);color:var(--gold)}
+
+/* MOON FLOW */
+.mf-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.mf-row:last-child{border-bottom:none}
+.mf-dot{width:28px;height:28px;border-radius:50%;background:rgba(200,134,10,.1);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+.mf-label{font-size:10px;font-weight:500;color:var(--gold);letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.mf-text{font-size:12px;color:var(--text2);line-height:1.55}
+
+/* LUCKY */
+.al{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:0.5px solid var(--border)}
+.al:last-child{border-bottom:none}
+.adot{width:7px;height:7px;border-radius:50%;background:var(--gold-warm);margin-top:5px;flex-shrink:0;box-shadow:0 0 5px rgba(200,134,10,.5)}
+.adot.low{background:var(--border);box-shadow:none}
+.adot.peak{background:var(--gold-bright);animation:glowpulse 2s ease-in-out infinite}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 5px rgba(240,180,41,.4)}50%{box-shadow:0 0 12px rgba(240,180,41,.8)}}
+.atitle{font-size:13px;color:var(--text)}
+.atitle.low{color:var(--text3)}
+.adesc{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.5}
+.lbadge{display:inline-flex;align-items:center;gap:4px;background:rgba(200,134,10,.12);color:var(--gold);font-size:9px;font-weight:500;padding:3px 8px;border-radius:20px;border:0.5px solid var(--border2);margin-top:5px}
+.lbadge.peak{background:rgba(240,180,41,.18);border-color:var(--gold-bright);color:var(--gold-bright)}
+.lbadge.dim{background:transparent;color:var(--text3);border-color:var(--border)}
+
+/* PHASE ROWS */
+.phase-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.phase-row:last-child{border-bottom:none}
+.pi{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--bg4)}
+.pi.now{border-color:var(--gold-warm);background:rgba(200,134,10,.1);box-shadow:0 0 8px rgba(200,134,10,.2)}
+.pi.peak{border-color:var(--gold-bright);background:rgba(200,134,10,.15);box-shadow:0 0 12px rgba(240,180,41,.3)}
+.sky-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:12px}
+.sky-row:last-child{border-bottom:none}
+.sky-label{color:var(--text3)}
+.sky-val{color:var(--text2);text-align:right;max-width:65%}
+.sky-acc{color:var(--gold)}
+
+/* FREQ */
+.freq-c{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--bg4);border-radius:var(--radius-sm);border:0.5px solid var(--border);margin-bottom:8px;cursor:pointer;transition:border-color .2s}
+.freq-c:hover,.freq-c.playing{border-color:var(--gold-warm)}
+.freq-c.playing{background:rgba(200,134,10,.06)}
+.play-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tri{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:9px solid var(--gold-deep);margin-left:2px}
+.pause-icon{display:none;gap:2px}
+.pause-bar{width:3px;height:10px;background:var(--gold-deep);border-radius:1px}
+.freq-c.playing .tri{display:none}
+.freq-c.playing .pause-icon{display:flex}
+.fn{font-size:12px;color:var(--text)}
+.fhz{font-size:10px;color:var(--gold);margin:2px 0}
+.fd{font-size:11px;color:var(--text3)}
+.fstatus{font-size:10px;color:var(--gold-bright);font-weight:500;display:none}
+.freq-c.playing .fstatus{display:block}
+
+/* AI PANEL */
+.ai-panel{background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ai-orb{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ai-title{font-size:13px;font-weight:500;color:var(--text)}
+.ai-sub{font-size:10px;color:var(--text3)}
+.prompt-area{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;color:var(--text);font-family:'Outfit',sans-serif;resize:vertical;min-height:72px;line-height:1.5}
+.prompt-area:focus{outline:none;border-color:var(--gold-warm)}
+.ai-presets{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.ai-preset{font-size:10px;padding:4px 10px;border:0.5px solid var(--border);border-radius:20px;background:none;color:var(--text3);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.ai-preset:hover{border-color:var(--border2);color:var(--text2)}
+.ai-btn{width:100%;padding:10px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:12px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif;margin-top:8px}
+.ai-btn:disabled{opacity:.5;cursor:not-allowed}
+.ai-output{display:none;margin-top:14px}
+.ai-output.on{display:block}
+.ai-response{font-size:13px;color:var(--text2);line-height:1.75;white-space:pre-wrap}
+.ai-source{font-size:9px;color:var(--text3);margin-top:10px;letter-spacing:.5px;font-style:italic;border-top:0.5px solid var(--border);padding-top:8px}
+.thinking{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);font-style:italic}
+.dots span{animation:df 1.2s ease-in-out infinite;display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0 2px;vertical-align:middle}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes df{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* WEALTH AXIS */
+.wealth-axis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.axis-card{background:var(--bg4);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.axis-num{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold-bright);font-style:italic;line-height:1}
+.axis-label{font-size:9px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:4px 0}
+.axis-sign{font-size:12px;color:var(--text2);font-weight:500}
+.axis-desc{font-size:10px;color:var(--text3);margin-top:3px;line-height:1.4}
+
+/* NOTE BOX */
+.note-box{background:rgba(200,134,10,.05);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;font-size:11px;color:var(--text3);line-height:1.6;margin-top:8px}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ===== PAYWALL SYSTEM ===== */
+.lock-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(200,134,10,.12);border:0.5px solid var(--border2);border-radius:20px;padding:2px 8px;font-size:9px;color:var(--gold);letter-spacing:.5px;vertical-align:middle;margin-left:6px}
+.lock-icon{font-size:9px}
+
+/* Blurred locked content overlay */
+.gate-wrap{position:relative;overflow:hidden;border-radius:var(--radius)}
+.gate-blur{filter:blur(4px);pointer-events:none;user-select:none;opacity:.5}
+.gate-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:5;background:linear-gradient(to bottom,transparent 0%,rgba(13,10,4,0.85) 40%,rgba(13,10,4,0.97) 100%)}
+.gate-lock-circle{width:48px;height:48px;border-radius:50%;background:rgba(200,134,10,.15);border:1.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.gate-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--gold-bright);margin-bottom:6px;text-align:center}
+.gate-desc{font-size:12px;color:var(--text2);text-align:center;line-height:1.6;margin-bottom:16px;max-width:260px}
+.gate-btn{padding:10px 24px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:12px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif}
+.gate-free-note{font-size:10px;color:var(--text3);margin-top:8px}
+
+/* Upgrade modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+.modal-backdrop.hidden{display:none}
+.modal{background:var(--bg3);border:0.5px solid var(--gold-border);border-radius:var(--radius);max-width:380px;width:100%;overflow:hidden;position:relative}
+.modal-header{padding:28px 24px 20px;text-align:center;border-bottom:0.5px solid var(--border)}
+.modal-sun{margin:0 auto 12px;width:44px;height:44px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--gold-bright);letter-spacing:4px;margin-bottom:3px}
+.modal-sub{font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase}
+.modal-price{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:16px 0 4px}
+.modal-amount{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--text)}
+.modal-period{font-size:13px;color:var(--text3)}
+.modal-billing{font-size:10px;color:var(--text3);margin-bottom:16px;text-align:center}
+.modal-features{padding:0 24px;margin-bottom:4px}
+.modal-feature-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.modal-feature-row:last-child{border-bottom:none}
+.mf-check{width:18px;height:18px;border-radius:50%;background:rgba(200,134,10,.15);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:9px;color:var(--gold-bright)}
+.mf-info{}
+.mf-name{font-size:13px;color:var(--text);font-weight:400}
+.mf-desc{font-size:11px;color:var(--text3);line-height:1.4;margin-top:1px}
+.modal-footer{padding:20px 24px 24px}
+.modal-cta{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:13px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;font-family:'Outfit',sans-serif;margin-bottom:10px}
+.modal-secondary{width:100%;padding:10px;background:none;border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text3);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;letter-spacing:.5px}
+.modal-secondary:hover{color:var(--text2);border-color:var(--border)}
+.modal-guarantee{font-size:10px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5}
+.modal-close{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:4px 8px;line-height:1;font-family:'Outfit',sans-serif}
+.modal-close:hover{color:var(--text)}
+
+/* Memberstack gate states */
+.ms-member-only{display:none}
+.ms-free-only{display:block}
+body.svx-paid .ms-member-only{display:block}
+body.svx-paid .ms-free-only{display:none}
+
+/* Free tier usage indicator */
+.usage-bar-wrap{margin:12px 0}
+.usage-label{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:5px}
+.usage-bar{height:3px;background:var(--bg5);border-radius:2px;overflow:hidden}
+.usage-fill{height:100%;background:linear-gradient(90deg,var(--gold-mid),var(--gold-bright));border-radius:2px;transition:width .5s ease}
+
+/* Sovereign badge for paid users */
+.sovereign-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,rgba(200,134,10,.2),rgba(240,180,41,.15));border:0.5px solid var(--gold-border);border-radius:20px;padding:3px 10px;font-size:9px;color:var(--gold-bright);letter-spacing:1px;text-transform:uppercase}
+
+</head>
+<body>
+<!-- ===== MEMBERSTACK INTEGRATION =====
+  To activate Memberstack:
+  1. Sign up at memberstack.com
+  2. Replace YOUR_PUBLIC_KEY below with your actual public key
+  3. Define two plans in Memberstack dashboard:
+     - Free plan (auto-assign on signup, no payment)
+     - SVX Sovereign plan (£14/month, plan ID: replace SOVEREIGN_PLAN_ID)
+  4. The script below handles auth state automatically
+  For testing: set SVX_DEV_PAID = true in the JS below to simulate a paid user
+-->
+<script>
+  window.$memberstackDom = window.$memberstackDom || {};
+  const SVX_DEV_MODE = true;
+  const SVX_DEV_PAID = false;
+</script>
+<!-- UNCOMMENT when Memberstack is live:
+<script src="https://static.memberstack.com/scripts/v1/memberstack.js" data-memberstack-id="YOUR_PUBLIC_KEY"></script>
+-->
+
+<!-- UPGRADE MODAL -->
+<div class="modal-backdrop hidden" id="upgrade-modal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <svg class="modal-sun" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="11" fill="#C8860A" opacity="0.25"/>
+        <circle cx="22" cy="22" r="8" fill="#D4920A"/>
+        <circle cx="22" cy="22" r="5.5" fill="#F0B429" opacity="0.9"/>
+        <line x1="22" y1="1" x2="22" y2="8" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="22" y1="36" x2="22" y2="43" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="1" y1="22" x2="8" y2="22" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="36" y1="22" x2="43" y2="22" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="6" x2="11" y2="11" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="33" y1="33" x2="38" y2="38" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="38" y1="6" x2="33" y2="11" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+        <line x1="11" y1="33" x2="6" y2="38" stroke="#D4920A" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="modal-title">SVX</div>
+      <div class="modal-sub">Sovereign · Unlock your full blueprint</div>
+      <div class="modal-price">
+        <div class="modal-amount">£14</div>
+        <div class="modal-period">/ month</div>
+      </div>
+      <div class="modal-billing">Cancel any time · No contracts · Instant access</div>
+    </div>
+    <div class="modal-features">
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Full chart — all 10 sovereign placements</div><div class="mf-desc">Every planet, house, Part of Fortune and asteroid in your blueprint decoded</div></div>
+      </div>
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Daily moon note personalised to your chart</div><div class="mf-desc">Every morning, SVX reads the sky against your actual placements — not generic horoscope content</div></div>
+      </div>
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Lucky day push alerts</div><div class="mf-desc">When your Part of Fortune aligns with your natal Moon, SVX tells you before the window opens</div></div>
+      </div>
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Frequency audio library — 7 healing tracks</div><div class="mf-desc">Solfeggio frequencies curated to your specific Moon placement and chart signature</div></div>
+      </div>
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Monthly purpose + wealth forecast</div><div class="mf-desc">A personalised AI-generated reading of the month ahead through your chart lens</div></div>
+      </div>
+      <div class="modal-feature-row">
+        <div class="mf-check">✦</div>
+        <div class="mf-info"><div class="mf-name">Unlimited AI soul readings</div><div class="mf-desc">Ask SVX anything, any time — every response grounded in your actual placements</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-cta" onclick="startSubscription()">Begin My Sovereign Journey ✦</button>
+      <button class="modal-secondary" onclick="closeModal()">Continue with free access</button>
+      <div class="modal-guarantee">✦ &nbsp; First 7 days free &nbsp;·&nbsp; Cancel any time from your account &nbsp; ✦</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="header">
+  <svg class="sun-svg" width="48" height="48" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="12" fill="#C8860A" opacity="0.25"/>
+    <circle cx="24" cy="24" r="9" fill="#D4920A"/>
+    <circle cx="24" cy="24" r="6" fill="#F0B429" opacity="0.9"/>
+    <line x1="24" y1="2" x2="24" y2="10" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="24" y1="38" x2="24" y2="46" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="2" y1="24" x2="10" y2="24" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="38" y1="24" x2="46" y2="24" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="7" y1="7" x2="13" y2="13" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="35" y1="35" x2="41" y2="41" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="41" y1="7" x2="35" y2="13" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="13" y1="35" x2="7" y2="41" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div class="brand">SVX</div>
+  <div class="tagline">Sovereign · X · Your Soul Blueprint</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:7px">
+    <div class="today-pill">
+      <span class="live-dot"></span>
+      <span id="today-pill-text">Thu 9 Apr 2026 · Waning Gibbous · Moon in Capricorn</span>
+    </div>
+    <div class="ms-member-only sovereign-badge" id="sovereign-badge">✦ Sovereign</div>
+    <button class="ms-free-only" id="upgrade-header-btn" onclick="openModal('header')" style="font-size:9px;color:var(--gold);background:none;border:0.5px solid var(--border2);border-radius:20px;padding:3px 10px;cursor:pointer;letter-spacing:.5px;font-family:'Outfit',sans-serif">Unlock full access ✦</button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb on" onclick="go('today',this)">Today</button>
+  <button class="nb" onclick="go('chart',this)">My Chart</button>
+  <button class="nb" onclick="go('code',this)">Purpose Code</button>
+  <button class="nb" onclick="go('wealth',this)">Wealth Axis</button>
+  <button class="nb" onclick="go('lucky',this)">Lucky Days</button>
+  <button class="nb" onclick="go('freq',this)">Frequencies</button>
+</nav>
+
+<!-- ===== TODAY ===== -->
+<div id="s-today" class="scr on">
+  <div class="gold-card card">
+    <div class="ct">Today · Thu 9 April 2026</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+      <div style="font-size:46px;filter:drop-shadow(0 0 8px rgba(240,180,41,.3))">🌖</div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--text)">Waning Gibbous in Capricorn</div>
+        <div style="font-size:11px;color:var(--gold);margin:3px 0">Moon at 9° Capricorn · 55% illuminated · Day 21</div>
+        <div style="font-size:11px;color:var(--text3)">Waning phase · Last Quarter tomorrow Apr 10</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="cb">The sky is asking you to do one thing today — prune. Capricorn energy cuts through the sentimental and asks what's actually working. With Mars just stepping into its most powerful territory, there's real fire available to you right now. The trick is not to spend it impulsively. Use the Capricorn precision to decide what gets your energy, then let Mars drive. Watch for restlessness in the late afternoon — that's just two big energies bumping into each other. Breathe into strategy, not reaction.</div>
+    <div class="evol-tag">Today's soul invitation: Release one structure that has outgrown you</div>
+  </div>
+
+  <div class="sh">April 2026 moon cycle</div>
+  <div class="card">
+    <div class="phase-row"><div class="pi">🌕</div><div style="flex:1"><div style="font-size:13px;color:var(--text3)">Full Moon in Libra 12° — Pink Moon</div><div style="font-size:11px;color:var(--text3)">Relationship illumination · passed</div></div><div style="font-size:10px;color:var(--text3)">Apr 1</div></div>
+    <div class="phase-row"><div class="pi now">🌖</div><div style="flex:1"><div style="font-size:13px;color:var(--gold-bright)">Waning Gibbous in Capricorn ← Now</div><div style="font-size:11px;color:var(--text3)">Release, reflect, prune what no longer serves</div></div><div style="font-size:10px;color:var(--gold)">Apr 9</div></div>
+    <div class="phase-row"><div class="pi">🌗</div><div style="flex:1"><div style="font-size:13px;color:var(--text)">Last Quarter Moon</div><div style="font-size:11px;color:var(--text3)">Final release · surrender fully</div></div><div style="font-size:10px;color:var(--gold)">Apr 10</div></div>
+    <div class="phase-row"><div class="pi peak">🌑</div><div style="flex:1"><div style="font-size:13px;color:var(--gold-bright)">New Moon in Aries 27° ✦ Peak portal</div><div style="font-size:11px;color:var(--text3)">Sovereign rebirth · plant your boldest intentions</div></div><div style="font-size:10px;color:var(--gold)">Apr 17</div></div>
+    <div class="phase-row"><div class="pi">🌓</div><div style="flex:1"><div style="font-size:13px;color:var(--text)">First Quarter Moon</div><div style="font-size:11px;color:var(--text3)">Take decisive action on your Aries seeds</div></div><div style="font-size:10px;color:var(--gold)">Apr 23</div></div>
+    <div class="phase-row"><div class="pi">🌕</div><div style="flex:1"><div style="font-size:13px;color:var(--text)">Full Moon in Scorpio 11°</div><div style="font-size:11px;color:var(--text3)">Shadow illumination · karmic completions</div></div><div style="font-size:10px;color:var(--gold)">May 1</div></div>
+  </div>
+
+  <div class="sh">What's moving in the sky right now</div>
+  <div class="card">
+    <div class="sky-row"><span class="sky-label">☀ Sun</span><span class="sky-val sky-acc">Aries · your identity is being reforged</span></div>
+    <div class="sky-row"><span class="sky-label">🌙 Moon</span><span class="sky-val sky-acc">Capricorn 9° · time to measure, not dream</span></div>
+    <div class="sky-row"><span class="sky-label">♂ Mars</span><span class="sky-val sky-acc">Enters Aries today · raw sovereign power available</span></div>
+    <div class="sky-row"><span class="sky-label">♃ Jupiter</span><span class="sky-val">Cancer · your emotional world is expanding</span></div>
+    <div class="sky-row"><span class="sky-label">♄ Saturn</span><span class="sky-val">Aries · your fire is being tested for realness</span></div>
+    <div class="sky-row"><span class="sky-label">♇ Pluto</span><span class="sky-val">Aquarius · collective old skin is being shed</span></div>
+    <div class="sky-row"><span class="sky-label">⚡ Moon opp Jupiter</span><span class="sky-val sky-acc">Late afternoon · big feelings, trust strategy</span></div>
+  </div>
+</div>
+
+<!-- ===== CHART ===== -->
+<div id="s-chart" class="scr">
+  <!-- FORM -->
+  <div id="chart-form">
+    <div class="gold-card card" style="text-align:center;padding:22px 18px">
+      <div style="font-size:30px;margin-bottom:8px;filter:drop-shadow(0 0 8px rgba(240,180,41,.3))">✦</div>
+      <div class="ch">Your birth details</div>
+      <div style="font-size:12px;color:var(--text3)">SVX calculates your chart directly — you never leave the app</div>
+    </div>
+    <div class="card">
+      <div class="ig">
+        <label class="il">Your name (optional)</label>
+        <input type="text" id="inp-name" placeholder="e.g. Sofia"/>
+      </div>
+      <div class="ig">
+        <label class="il">Date of birth</label>
+        <input type="date" id="inp-date"/>
+      </div>
+      <div class="ig">
+        <div class="ir">
+          <div>
+            <label class="il">Time of birth</label>
+            <input type="time" id="inp-time"/>
+          </div>
+          <div>
+            <label class="il">Time unknown?</label>
+            <select id="inp-notime">
+              <option value="known">I know my time</option>
+              <option value="noon">Use 12:00 noon</option>
+              <option value="sunrise">Use sunrise (~6am)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="ig">
+        <label class="il">City of birth</label>
+        <div class="geo-wrap">
+          <input type="text" id="inp-city" placeholder="Start typing your city..." autocomplete="off" oninput="geocodeCity(this.value)"/>
+          <div class="geo-suggestions" id="geo-list"></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">Select your city from the list to lock in the exact coordinates</div>
+      </div>
+      <div id="geo-confirmed" style="display:none;font-size:11px;color:var(--gold);padding:6px 10px;background:rgba(200,134,10,.1);border-radius:var(--radius-sm);margin-bottom:10px;border:0.5px solid var(--border2)"></div>
+      <div class="ig">
+        <label class="il">House system</label>
+        <select id="inp-house">
+          <option value="placidus">Placidus (most widely used)</option>
+          <option value="whole-sign">Whole Sign (ancient, simple)</option>
+          <option value="equal-house">Equal House</option>
+          <option value="koch">Koch</option>
+        </select>
+      </div>
+      <button class="cta" id="calc-btn" onclick="calculateChart()" disabled>Calculate My Chart ✦</button>
+      <div id="calc-error" class="error-box" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- CALCULATING STATE -->
+  <div id="chart-loading" style="display:none">
+    <div class="calc-state">
+      <div class="calc-spinner"></div>
+      <div class="calc-text" id="calc-status-text">Reading the ephemeris...</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="chart-result" style="display:none">
+    <div class="gold-card card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="ch" style="font-size:18px" id="result-name">Your soul map</div>
+          <div style="font-size:11px;color:var(--text3)" id="result-meta">Calculated from your birth data</div>
+        </div>
+        <button class="edit-btn" onclick="resetChart()">Recalculate</button>
+      </div>
+    </div>
+
+    <div class="sh">The sovereign 10 placements</div>
+    <div class="pg" id="placements-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="sh">Key house signatures</div>
+    <div class="card" id="houses-card">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="sh">Part of Fortune</div>
+    <div class="card" id="pof-card">
+      <!-- Populated by JS -->
+    </div>
+
+    <div style="padding:10px 12px;background:var(--bg4);border-radius:var(--radius-sm);border:0.5px solid var(--border);font-size:11px;color:var(--text3);line-height:1.6;margin-bottom:12px">
+      Your placements are calculated using the Moshier ephemeris — the same astronomical data engine used by professional astrology software, accurate to within less than 1° for all dates from 3000 BCE to 3000 CE. House cusps depend on your exact birth time and location. If you used an approximate time, Ascendant, MC and house placements may shift slightly.
+    </div>
+  </div>
+</div>
+
+<!-- ===== PURPOSE CODE ===== -->
+<div id="s-code" class="scr">
+  <div class="gold-card card" style="padding:18px">
+    <div class="ct">Purpose Code · Your Soul's Intention</div>
+    <div class="ch" id="code-title">Your sovereign blueprint</div>
+    <div class="cb" style="font-size:12px">Calculate your chart first, then SVX decodes your soul's intention from your Moon, Part of Fortune, Jupiter, Juno, Venus and MC — the placements that hold the blueprint of why you're here and how your life is meant to flow.</div>
+  </div>
+  <div id="code-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:24px;margin-bottom:8px;opacity:.5">✦</div>
+    <div style="font-size:13px;color:var(--text3)">Head to <strong style="color:var(--gold)">My Chart</strong> to calculate your placements first — then your purpose code unlocks here.</div>
+  </div>
+  <div id="code-content" style="display:none">
+    <div class="pills">
+      <button class="pill on" onclick="setTab(this,'t-purpose')">Soul purpose</button>
+      <button class="pill" onclick="setTab(this,'t-money')">Money flow</button>
+      <button class="pill" onclick="setTab(this,'t-soul')">Soul contracts</button>
+      <button class="pill" onclick="setTab(this,'t-legacy')">Legacy</button>
+    </div>
+    <div id="t-purpose" class="tab-content on" style="font-size:13px;color:var(--text2);line-height:1.7"></div>
+    <div id="t-money" class="tab-content" style="font-size:13px;color:var(--text2);line-height:1.7"></div>
+    <div id="t-soul" class="tab-content" style="font-size:13px;color:var(--text2);line-height:1.7"></div>
+    <div id="t-legacy" class="tab-content" style="font-size:13px;color:var(--text2);line-height:1.7"></div>
+
+    <div class="sh">Ask SVX anything about your purpose</div>
+    <div class="gate-wrap">
+      <div class="ms-free-only gate-blur">
+        <div class="ai-panel" style="pointer-events:none">
+          <div class="ai-header">
+            <div class="ai-orb">✦</div>
+            <div><div class="ai-title">Your personal celestial guide</div><div class="ai-sub">Unlimited readings · your actual chart</div></div>
+          </div>
+          <div style="height:60px;background:var(--bg3);border-radius:var(--radius-sm);border:0.5px solid var(--border2);margin-bottom:8px"></div>
+          <div style="height:36px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));border-radius:var(--radius-sm)"></div>
+        </div>
+      </div>
+      <div class="ms-free-only gate-overlay">
+        <div class="gate-lock-circle">✦</div>
+        <div class="gate-title">Unlimited soul readings</div>
+        <div class="gate-desc">Every answer is grounded in your actual calculated chart. SVX Sovereign gives you unlimited access.</div>
+        <button class="gate-btn" onclick="openModal('purpose-ai')">Unlock SVX Sovereign · £14/mo</button>
+        <div class="gate-free-note">Free plan includes 1 reading per month</div>
+      </div>
+      <div class="ms-member-only">
+        <div class="ai-panel">
+          <div class="ai-header">
+            <div class="ai-orb">✦</div>
+            <div><div class="ai-title">Your personal celestial guide</div><div class="ai-sub">Powered by Claude · reads your actual chart placements</div></div>
+          </div>
+          <div class="ai-presets" id="purpose-presets"></div>
+          <textarea class="prompt-area" id="purpose-prompt" placeholder="Ask SVX about your soul's purpose, your Moon's role in your life, what you're here to build..."></textarea>
+          <button class="ai-btn" onclick="askClaude('purpose')" id="purpose-btn">Ask SVX ✦</button>
+          <div class="ai-output" id="purpose-output">
+            <div class="ai-response" id="purpose-response"></div>
+            <div class="ai-source">SVX reads your actual calculated placements — this is your chart, not a generic reading.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WEALTH AXIS ===== -->
+<div id="s-wealth" class="scr">
+  <div class="gold-card card" style="padding:18px">
+    <div class="ct">Wealth Axis · Your Sovereign Money Code</div>
+    <div class="ch">How abundance flows through your life</div>
+    <div class="cb" style="font-size:12px">Your wealth code lives in three houses — 2nd (how you earn), 8th (how wealth transforms you) and 11th (income through vision and community) — plus your Part of Fortune. Calculate your chart to unlock your specific code.</div>
+  </div>
+
+  <div id="wealth-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:24px;margin-bottom:8px;opacity:.5">💰</div>
+    <div style="font-size:13px;color:var(--text3)">Head to <strong style="color:var(--gold)">My Chart</strong> first — your wealth axis unlocks once your placements are calculated.</div>
+  </div>
+
+  <div id="wealth-content" style="display:none">
+    <div class="wealth-axis" id="wealth-axis-grid"></div>
+    <div id="wealth-depth"></div>
+
+    <div class="sh">Ask SVX about your wealth code</div>
+    <div class="gate-wrap">
+      <div class="ms-free-only gate-blur" style="pointer-events:none">
+        <div class="ai-panel">
+          <div class="ai-header"><div class="ai-orb">💰</div><div><div class="ai-title">Decode your sovereign wealth code</div><div class="ai-sub">Reads your actual 2nd, 8th, 11th houses</div></div></div>
+          <div style="height:60px;background:var(--bg3);border-radius:var(--radius-sm);border:0.5px solid var(--border2);margin-bottom:8px"></div>
+          <div style="height:36px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));border-radius:var(--radius-sm)"></div>
+        </div>
+      </div>
+      <div class="ms-free-only gate-overlay">
+        <div class="gate-lock-circle">💰</div>
+        <div class="gate-title">Your wealth code reading</div>
+        <div class="gate-desc">SVX decodes your full 2nd, 8th and 11th house wealth axis with unlimited AI readings.</div>
+        <button class="gate-btn" onclick="openModal('wealth-ai')">Unlock SVX Sovereign · £14/mo</button>
+        <div class="gate-free-note">Free plan: chart overview only</div>
+      </div>
+      <div class="ms-member-only">
+        <div class="ai-panel">
+          <div class="ai-header">
+            <div class="ai-orb">💰</div>
+            <div><div class="ai-title">Decode your sovereign wealth code</div><div class="ai-sub">Reads your actual 2nd, 8th, 11th houses and Part of Fortune</div></div>
+          </div>
+          <div class="ai-presets" id="wealth-presets"></div>
+          <textarea class="prompt-area" id="wealth-prompt" placeholder="Ask about your income channels, money blocks, PoF activation, abundance patterns..."></textarea>
+          <button class="ai-btn" onclick="askClaude('wealth')" id="wealth-btn">Ask SVX ✦</button>
+          <div class="ai-output" id="wealth-output">
+            <div class="ai-response" id="wealth-response"></div>
+            <div class="ai-source">SVX reads your actual chart placements — your wealth code, not a generic reading.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LUCKY DAYS ===== -->
+<div id="s-lucky" class="scr">
+  <div class="gold-card card">
+    <div class="ct">Lucky Days · Part of Fortune + Moon Windows</div>
+    <div class="ch" style="font-size:18px">Your fortune calendar</div>
+    <div class="cb">Your most magnetically fortunate days happen when the sky's Part of Fortune aligns with your natal Moon. These are the days when what you want and what the universe is offering become the same thing. Calculate your chart to see windows tuned to your actual Moon placement.</div>
+  </div>
+
+  <div id="lucky-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:13px;color:var(--text3)">Calculate your chart first to unlock your personal lucky day windows.</div>
+  </div>
+
+  <div id="lucky-content" style="display:none">
+    <div id="lucky-pof-note" class="note-box" style="margin-bottom:12px"></div>
+    <div class="sh">April–May 2026 fortune windows</div>
+    <div class="card" id="lucky-windows"></div>
+
+    <div class="sh">How to use your windows</div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;flex-shrink:0;min-width:54px">New Moon</span><span style="color:var(--text3)">Write your most sovereign intentions. This is your planting moment — make it real on paper.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;flex-shrink:0;min-width:54px">1st Quarter</span><span style="color:var(--text3)">Launch, pitch, reach out, put your work into the world with confidence.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;flex-shrink:0;min-width:54px">Full Moon</span><span style="color:var(--text3)">Receive, acknowledge completions, release what has been outgrown.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;flex-shrink:0;min-width:54px">Dark Moon</span><span style="color:var(--text3)">Rest. Integrate. Journal. Never initiate anything new in the 3 days before a New Moon.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FREQ ===== -->
+<div id="s-freq" class="scr">
+  <div class="gold-card card">
+    <div class="ct">SVX Frequency Library · Nervous System Regulation</div>
+    <div class="ch" style="font-size:18px">Sound as soul medicine</div>
+    <div class="cb">These frequencies are selected for your chart placements — not generic. Each one maps to a specific part of your blueprint. Use them daily. Your nervous system learns sovereignty through repetition.</div>
+  </div>
+
+  <div class="ms-free-only">
+    <div class="gate-wrap">
+      <div class="gate-blur" style="pointer-events:none">
+        <div class="freq-c"><div class="play-btn"><div class="tri"></div></div><div style="flex:1"><div class="fn">Foundation and safety</div><div class="fhz">174 Hz · Solfeggio</div><div class="fd">Grounds the nervous system.</div></div></div>
+        <div class="freq-c"><div class="play-btn"><div class="tri"></div></div><div style="flex:1"><div class="fn">Heart healing and love</div><div class="fhz">528 Hz · Miracle tone</div><div class="fd">Opens the heart centre.</div></div></div>
+        <div class="freq-c"><div class="play-btn"><div class="tri"></div></div><div style="flex:1"><div class="fn">Natural abundance</div><div class="fhz">432 Hz · Universal tuning</div><div class="fd">Nature's own frequency.</div></div></div>
+      </div>
+      <div class="gate-overlay" style="min-height:200px">
+        <div class="gate-lock-circle">♫</div>
+        <div class="gate-title">7 healing frequencies</div>
+        <div class="gate-desc">Solfeggio tracks curated to your Moon sign and chart placements. Each frequency is a tool for your specific soul signature.</div>
+        <button class="gate-btn" onclick="openModal('freq')">Unlock SVX Sovereign · £14/mo</button>
+        <div class="gate-free-note">Requires SVX Sovereign subscription</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ms-member-only">
+    <div id="freq-no-chart" style="display:block">
+      <div class="sh">Universal frequencies — available always</div>
+    </div>
+    <div id="freq-chart-label" style="display:none">
+      <div class="sh" id="freq-moon-label">Your Moon · grounding and heart</div>
+    </div>
+    <div class="freq-c" id="fc1" onclick="playF('fc1')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Foundation and safety</div><div class="fhz">174 Hz · Solfeggio</div><div class="fd">Grounds the nervous system. Releases fear held in the body.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc2" onclick="playF('fc2')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Heart healing and love</div><div class="fhz">528 Hz · Miracle tone</div><div class="fd">Opens the heart. The frequency of repair and resonance.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc3" onclick="playF('fc3')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Intuition and inner knowing</div><div class="fhz">852 Hz · Third eye</div><div class="fd">Awakens soul-level intuition. Use before journalling or readings.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc4" onclick="playF('fc4')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Natural abundance and harmony</div><div class="fhz">432 Hz · Universal tuning</div><div class="fd">Nature's own frequency. Deeply calming. Aligns the body to natural rhythm.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc5" onclick="playF('fc5')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Release guilt and fear</div><div class="fhz">396 Hz · Liberation</div><div class="fd">Clears deep-held shame and fear patterns. Supports wealth block clearing.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc6" onclick="playF('fc6')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Crown activation</div><div class="fhz">963 Hz · Pineal gland</div><div class="fd">Connects to higher consciousness. Expands your capacity for vision.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="freq-c" id="fc7" onclick="playF('fc7')"><div class="play-btn"><div class="tri"></div><div class="pause-icon"><div class="pause-bar"></div><div class="pause-bar"></div></div></div><div style="flex:1"><div class="fn">Transformation and alchemy</div><div class="fhz">741 Hz · Expression</div><div class="fd">Detoxifies blocked expression. Activates creative and soul voice.</div></div><div class="fstatus">▶ playing</div></div>
+    <div class="note-box">To activate audio: connect each card to a hosted .mp3 file via an HTML5 Audio element. Each frequency maps to a specific placement in your chart once calculated.</div>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+<!-- ===== LIBRARIES ===== -->
+<!-- Ephemeris calculation library (Moshier, no data files needed) -->
+<script src="https://cdn.jsdelivr.net/npm/circular-natal-horoscope-js@1.0.4/build/bundle.js"></script>
+
+<script>
+// ===================================
+// SVX CORE STATE
+// ===================================
+const SVX = {
+  chart: null,        // calculated horoscope object
+  placements: null,   // extracted placements
+  birthData: null,    // raw birth data
+  geoData: null,      // selected geocode result
+};
+
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SIGN_SYMS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const HOUSE_SYSTEMS = {placidus:'Placidus','whole-sign':'Whole Sign','equal-house':'Equal House',koch:'Koch'};
+
+// Degree to sign conversion
+function degToSign(deg) {
+  const d = ((deg % 360) + 360) % 360;
+  const idx = Math.floor(d / 30);
+  const pos = d % 30;
+  return { sign: SIGNS[idx], sym: SIGN_SYMS[idx], deg: pos.toFixed(1), idx };
+}
+
+// Format degree display
+function fmtDeg(deg) {
+  const s = degToSign(deg);
+  return `${s.deg}° ${s.sign}`;
+}
+
+// ===================================
+// NAVIGATION
+// ===================================
+function go(name, btn) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('s-' + name).classList.add('on');
+  btn.classList.add('on');
+}
+
+function setTab(btn, id) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function toggleDepth(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.ds-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ===================================
+// GEOCODING (OpenStreetMap Nominatim)
+// ===================================
+let geoTimer = null;
+async function geocodeCity(val) {
+  clearTimeout(geoTimer);
+  const list = document.getElementById('geo-list');
+  if (val.length < 3) { list.classList.remove('show'); return; }
+  geoTimer = setTimeout(async () => {
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(val)}&format=json&limit=6&addressdetails=1`, {
+        headers: { 'Accept-Language': 'en', 'User-Agent': 'SVX-App/1.0' }
+      });
+      const data = await r.json();
+      list.innerHTML = '';
+      if (!data.length) { list.classList.remove('show'); return; }
+      data.forEach(place => {
+        const div = document.createElement('div');
+        div.className = 'geo-item';
+        const country = place.address?.country || '';
+        const state = place.address?.state || '';
+        const display = place.display_name.split(',').slice(0, 3).join(',');
+        div.textContent = display;
+        div.onclick = () => selectCity(place, display);
+        list.appendChild(div);
+      });
+      list.classList.add('show');
+    } catch(e) { list.classList.remove('show'); }
+  }, 400);
+}
+
+function selectCity(place, display) {
+  SVX.geoData = { lat: parseFloat(place.lat), lon: parseFloat(place.lon), name: display };
+  document.getElementById('inp-city').value = display;
+  document.getElementById('geo-list').classList.remove('show');
+  const conf = document.getElementById('geo-confirmed');
+  conf.textContent = `✦ Locked: ${display} · ${parseFloat(place.lat).toFixed(4)}°N, ${parseFloat(place.lon).toFixed(4)}°E`;
+  conf.style.display = 'block';
+  checkFormReady();
+}
+
+function checkFormReady() {
+  const date = document.getElementById('inp-date').value;
+  const hasGeo = !!SVX.geoData;
+  document.getElementById('calc-btn').disabled = !(date && hasGeo);
+}
+
+document.getElementById('inp-date').addEventListener('change', checkFormReady);
+
+// Close geo list on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('.geo-wrap')) {
+    document.getElementById('geo-list').classList.remove('show');
+  }
+});
+
+// ===================================
+// CHART CALCULATION
+// ===================================
+async function calculateChart() {
+  const dateVal = document.getElementById('inp-date').value;
+  const timeNoStr = document.getElementById('inp-notime').value;
+  let timeVal = document.getElementById('inp-time').value;
+  const houseSystem = document.getElementById('inp-house').value;
+  const nameVal = document.getElementById('inp-name').value.trim();
+
+  if (!SVX.geoData) { showError('Please select a city from the dropdown.'); return; }
+  if (!dateVal) { showError('Please enter your date of birth.'); return; }
+
+  // Handle unknown time
+  if (timeNoStr === 'noon') timeVal = '12:00';
+  if (timeNoStr === 'sunrise') timeVal = '06:00';
+  if (!timeVal) timeVal = '12:00';
+
+  const [yr, mo, dy] = dateVal.split('-').map(Number);
+  const [hr, mn] = timeVal.split(':').map(Number);
+
+  // Show loading
+  document.getElementById('chart-form').style.display = 'none';
+  document.getElementById('chart-loading').style.display = 'block';
+  document.getElementById('calc-error').style.display = 'none';
+
+  const statuses = [
+    'Reading the ephemeris...',
+    'Calculating planetary positions...',
+    'Computing house cusps...',
+    'Deriving your Part of Fortune...',
+    'Weaving your sovereign blueprint...'
+  ];
+  let si = 0;
+  const statusEl = document.getElementById('calc-status-text');
+  const statusTimer = setInterval(() => {
+    si = (si + 1) % statuses.length;
+    statusEl.textContent = statuses[si];
+  }, 800);
+
+  try {
+    // Small delay so loading screen shows
+    await new Promise(r => setTimeout(r, 600));
+
+    // Build Origin for circular-natal-horoscope-js
+    // Month is 0-indexed in this library
+    const origin = new Origin({
+      year: yr,
+      month: mo - 1,
+      date: dy,
+      hour: hr,
+      minute: mn,
+      latitude: SVX.geoData.lat,
+      longitude: SVX.geoData.lon
+    });
+
+    // Create horoscope
+    const horoscope = new Horoscope({
+      origin,
+      houseSystem: houseSystem,
+      zodiac: 'tropical',
+      aspectPoints: ['bodies', 'points', 'angles'],
+      aspectWithPoints: ['bodies', 'points', 'angles'],
+      aspectTypes: ['major'],
+      customOrbs: {},
+      language: 'en'
+    });
+
+    clearInterval(statusTimer);
+
+    SVX.chart = horoscope;
+    SVX.birthData = { yr, mo, dy, hr, mn, name: nameVal, city: SVX.geoData.name, lat: SVX.geoData.lat, lon: SVX.geoData.lon, houseSystem, timeApprox: timeNoStr !== 'known' };
+
+    extractAndDisplay(horoscope);
+
+  } catch(err) {
+    clearInterval(statusTimer);
+    document.getElementById('chart-form').style.display = 'block';
+    document.getElementById('chart-loading').style.display = 'none';
+    showError('Calculation error: ' + (err.message || 'Unknown error. Please check your birth details.'));
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById('calc-error');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function resetChart() {
+  SVX.chart = null; SVX.placements = null; SVX.birthData = null;
+  document.getElementById('chart-form').style.display = 'block';
+  document.getElementById('chart-loading').style.display = 'none';
+  document.getElementById('chart-result').style.display = 'none';
+  document.getElementById('code-no-chart').style.display = 'block';
+  document.getElementById('code-content').style.display = 'none';
+  document.getElementById('wealth-no-chart').style.display = 'block';
+  document.getElementById('wealth-content').style.display = 'none';
+  document.getElementById('lucky-no-chart').style.display = 'block';
+  document.getElementById('lucky-content').style.display = 'none';
+}
+
+// ===================================
+// EXTRACT & DISPLAY PLACEMENTS
+// ===================================
+function extractAndDisplay(h) {
+  // Pull planet positions
+  const bodies = {};
+  if (h.CelestialBodies && h.CelestialBodies.all) {
+    h.CelestialBodies.all.forEach(b => {
+      bodies[b.label] = b;
+    });
+  }
+  // Angles
+  const angles = {};
+  if (h.Angles && h.Angles.all) {
+    h.Angles.all.forEach(a => { angles[a.label] = a; });
+  }
+  // Houses
+  const cusps = h.Houses ? h.Houses : [];
+
+  // Helper to get ecliptic long
+  function getPos(name) {
+    const b = bodies[name];
+    if (!b) return null;
+    return { deg: b.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0, retro: b.isRetrograde || false };
+  }
+  function getAngle(name) {
+    const a = angles[name];
+    if (!a) return null;
+    return { deg: a.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0 };
+  }
+  function getHouseCusp(num) {
+    if (!cusps[num - 1]) return null;
+    return cusps[num - 1].ChartPosition?.Ecliptic?.DecimalDegrees ?? 0;
+  }
+  function getSignOfHouse(num) {
+    const d = getHouseCusp(num);
+    if (d === null) return 'Unknown';
+    return degToSign(d).sign;
+  }
+  function getPlanetHouse(deg) {
+    // Determine which house a degree falls in
+    if (!cusps.length) return '?';
+    const cuspDegs = cusps.map(c => c.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0);
+    const d = ((deg % 360) + 360) % 360;
+    for (let i = 0; i < 12; i++) {
+      const start = cuspDegs[i];
+      const end = cuspDegs[(i + 1) % 12];
+      if (start <= end) {
+        if (d >= start && d < end) return i + 1;
+      } else {
+        if (d >= start || d < end) return i + 1;
+      }
+    }
+    return 1;
+  }
+
+  // Calculate Part of Fortune
+  // Day chart = Sun above horizon (houses 7-12); Night chart = Sun below (1-6)
+  const sunPos = getPos('Sun');
+  const moonPos = getPos('Moon');
+  const ascPos = getAngle('Ascendant') || getAngle('ASC');
+  let pofDeg = null;
+  let pofDayChart = true;
+  if (sunPos && moonPos && ascPos) {
+    const sunH = getPlanetHouse(sunPos.deg);
+    pofDayChart = sunH >= 7; // day chart if sun in houses 7-12
+    if (pofDayChart) {
+      pofDeg = ((ascPos.deg + moonPos.deg - sunPos.deg) % 360 + 360) % 360;
+    } else {
+      pofDeg = ((ascPos.deg - moonPos.deg + sunPos.deg) % 360 + 360) % 360;
+    }
+  }
+
+  // Get Juno from bodies (it may be labeled differently)
+  const junoBody = bodies['Juno'] || bodies['juno'] || null;
+  const chironBody = bodies['Chiron'] || bodies['chiron'] || null;
+
+  // Assemble placements
+  const moon = getPos('Moon');
+  const sun = getPos('Sun');
+  const venus = getPos('Venus');
+  const jupiter = getPos('Jupiter');
+  const saturn = getPos('Saturn');
+  const mars = getPos('Mars');
+  const mercury = getPos('Mercury');
+  const uranus = getPos('Uranus');
+  const neptune = getPos('Neptune');
+  const pluto = getPos('Pluto');
+  const northNode = getPos('NNode') || getPos('North Node') || getPos('True Node');
+  const asc = getAngle('Ascendant') || getAngle('ASC');
+  const mc = getAngle('Midheaven') || getAngle('MC');
+
+  const p = SVX.placements = {
+    sun: sun ? { ...degToSign(sun.deg), retro: sun.retro, house: getPlanetHouse(sun.deg) } : null,
+    moon: moon ? { ...degToSign(moon.deg), retro: false, house: getPlanetHouse(moon.deg) } : null,
+    mercury: mercury ? { ...degToSign(mercury.deg), retro: mercury.retro, house: getPlanetHouse(mercury.deg) } : null,
+    venus: venus ? { ...degToSign(venus.deg), retro: venus.retro, house: getPlanetHouse(venus.deg) } : null,
+    mars: mars ? { ...degToSign(mars.deg), retro: mars.retro, house: getPlanetHouse(mars.deg) } : null,
+    jupiter: jupiter ? { ...degToSign(jupiter.deg), retro: jupiter.retro, house: getPlanetHouse(jupiter.deg) } : null,
+    saturn: saturn ? { ...degToSign(saturn.deg), retro: saturn.retro, house: getPlanetHouse(saturn.deg) } : null,
+    uranus: uranus ? { ...degToSign(uranus.deg), retro: uranus.retro, house: getPlanetHouse(uranus.deg) } : null,
+    neptune: neptune ? { ...degToSign(neptune.deg), retro: neptune.retro, house: getPlanetHouse(neptune.deg) } : null,
+    pluto: pluto ? { ...degToSign(pluto.deg), retro: pluto.retro, house: getPlanetHouse(pluto.deg) } : null,
+    northNode: northNode ? { ...degToSign(northNode.deg), retro: false, house: getPlanetHouse(northNode.deg) } : null,
+    juno: junoBody ? { ...degToSign(junoBody.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0), retro: junoBody.isRetrograde || false, house: getPlanetHouse(junoBody.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0) } : null,
+    chiron: chironBody ? { ...degToSign(chironBody.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0), retro: chironBody.isRetrograde || false, house: getPlanetHouse(chironBody.ChartPosition?.Ecliptic?.DecimalDegrees ?? 0) } : null,
+    asc: asc ? { ...degToSign(asc.deg) } : null,
+    mc: mc ? { ...degToSign(mc.deg) } : null,
+    pof: pofDeg !== null ? { ...degToSign(pofDeg), dayChart: pofDayChart, house: getPlanetHouse(pofDeg) } : null,
+    house2sign: getSignOfHouse(2),
+    house8sign: getSignOfHouse(8),
+    house11sign: getSignOfHouse(11),
+    house10sign: getSignOfHouse(10),
+    house5sign: getSignOfHouse(5),
+    house4sign: getSignOfHouse(4),
+  };
+
+  buildChartResult();
+  buildPurposeCode();
+  buildWealthAxis();
+  buildLuckyDays();
+  buildFreqLabels();
+
+  document.getElementById('chart-loading').style.display = 'none';
+  document.getElementById('chart-result').style.display = 'block';
+}
+
+// ===================================
+// BUILD CHART RESULT
+// ===================================
+function buildChartResult() {
+  const p = SVX.placements;
+  const bd = SVX.birthData;
+  const name = bd.name || 'Your';
+
+  document.getElementById('result-name').textContent = bd.name ? `${bd.name}'s soul map` : 'Your soul map';
+  const dateStr = `${bd.dy}/${bd.mo}/${bd.yr} · ${String(bd.hr).padStart(2,'0')}:${String(bd.mn).padStart(2,'0')}${bd.timeApprox ? ' (approx)' : ''} · ${bd.city}`;
+  document.getElementById('result-meta').textContent = dateStr;
+
+  // Placements grid
+  const grid = document.getElementById('placements-grid');
+  const items = [
+    { sym:'🌙', title:'Moon', val: p.moon ? `${p.moon.sign} · ${p.moon.house}${ordinal(p.moon.house)} House` : '—', deg: p.moon ? `${p.moon.deg}° ${p.moon.sign}` : '', retro: false, mean: moonMeaning(p.moon) },
+    { sym:'☽', title:'Part of Fortune', val: p.pof ? `${p.pof.sign} · ${p.pof.house}${ordinal(p.pof.house)} House` : '—', deg: p.pof ? `${p.pof.deg}° ${p.pof.sign} · ${p.pof.dayChart ? 'day chart' : 'night chart'}` : '', retro: false, mean: pofMeaning(p.pof) },
+    { sym:'♃', title:'Jupiter', val: p.jupiter ? `${p.jupiter.sign} · ${p.jupiter.house}${ordinal(p.jupiter.house)} House` : '—', deg: p.jupiter ? `${p.jupiter.deg}° ${p.jupiter.sign}` : '', retro: p.jupiter?.retro, mean: jupiterMeaning(p.jupiter) },
+    { sym:'♀', title:'Venus', val: p.venus ? `${p.venus.sign} · ${p.venus.house}${ordinal(p.venus.house)} House` : '—', deg: p.venus ? `${p.venus.deg}° ${p.venus.sign}` : '', retro: p.venus?.retro, mean: venusMeaning(p.venus) },
+    { sym:'⚭', title:'Juno', val: p.juno ? `${p.juno.sign} · ${p.juno.house}${ordinal(p.juno.house)} House` : 'Not in this engine', deg: p.juno ? `${p.juno.deg}° ${p.juno.sign}` : '', retro: p.juno?.retro, mean: 'Soul contract and marriage signature — the nature of your deepest unions.' },
+    { sym:'♑', title:'MC / 10th', val: p.mc ? `${p.mc.sign}` : '—', deg: p.mc ? `${p.mc.deg}° ${p.mc.sign}` : '', retro: false, mean: mcMeaning(p.mc) },
+  ];
+  grid.innerHTML = items.map(it => `
+    <div class="pc">
+      <div class="psym">${it.sym}</div>
+      <div class="ptitle">${it.title}</div>
+      <div class="pval">${it.val}${it.retro ? '<span class="retro">℞</span>' : ''}</div>
+      <div class="pdeg">${it.deg}</div>
+      <div class="pmean">${it.mean}</div>
+    </div>`).join('');
+
+  // Houses card
+  const hc = document.getElementById('houses-card');
+  hc.innerHTML = `
+    <div class="h-row"><span class="h-sym">☀</span><span class="h-name">Ascendant / 1st</span><span class="h-sign">${p.asc ? p.asc.sign : '—'}</span><span class="h-badge">Rising sign</span></div>
+    <div class="h-row"><span class="h-sym">💰</span><span class="h-name">2nd House</span><span class="h-sign">${p.house2sign}</span><span class="h-badge">Income channel</span></div>
+    <div class="h-row"><span class="h-sym">🔁</span><span class="h-name">8th House</span><span class="h-sign">${p.house8sign}</span><span class="h-badge">Transformation</span></div>
+    <div class="h-row"><span class="h-sym">✦</span><span class="h-name">11th House</span><span class="h-sign">${p.house11sign}</span><span class="h-badge">Sovereign community</span></div>
+    <div class="h-row"><span class="h-sym">🌟</span><span class="h-name">10th House / MC</span><span class="h-sign">${p.house10sign}</span><span class="h-badge">Purpose + legacy</span></div>
+    ${p.northNode ? `<div class="h-row"><span class="h-sym">☊</span><span class="h-name">North Node</span><span class="h-sign">${p.northNode.sign}</span><span class="h-badge">${p.northNode.house}${ordinal(p.northNode.house)} house · soul direction</span></div>` : ''}
+  `;
+
+  // PoF card
+  const pc = document.getElementById('pof-card');
+  if (p.pof) {
+    pc.innerHTML = `
+      <div style="font-size:9px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Part of Fortune · ${p.pof.dayChart ? 'Day Chart' : 'Night Chart'} Formula</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--text);margin-bottom:6px">${p.pof.deg}° ${p.pof.sign} · ${p.pof.house}${ordinal(p.pof.house)} House</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:8px">${pofDetailMeaning(p.pof)}</div>
+      <div style="font-size:10px;color:var(--text3);background:var(--bg4);padding:8px 10px;border-radius:var(--radius-sm);border:0.5px solid var(--border)">
+        Formula used: ${p.pof.dayChart ? 'Ascendant + Moon − Sun (day chart — Sun above the horizon)' : 'Ascendant − Moon + Sun (night chart — Sun below the horizon)'}
+      </div>`;
+  } else {
+    pc.innerHTML = '<div style="font-size:12px;color:var(--text3)">Part of Fortune requires Ascendant calculation — ensure birth time and location are entered.</div>';
+  }
+}
+
+// ===================================
+// MEANING FUNCTIONS (SVX voice — no astrologer references)
+// ===================================
+function ordinal(n) {
+  const s = ['th','st','nd','rd'];
+  const v = n % 100;
+  return s[(v-20)%10] || s[v] || s[0];
+}
+
+function moonMeaning(m) {
+  if (!m) return 'The soul\'s emotional body — how money flows and purpose moves through you.';
+  const meanings = {
+    Aries: 'You are built for bold emotional initiations. Your soul needs to feel first, lead first, be seen first.',
+    Taurus: 'Your soul finds safety through the physical and the beautiful. Abundance is your natural state when you slow down.',
+    Gemini: 'Your soul needs constant information flow. Your emotions move quickly — and so does your income when words lead.',
+    Cancer: 'Your soul is a natural nurturer and keeper of memory. Home, family and legacy are your emotional anchors.',
+    Leo: 'Your soul expresses itself through creative fire and visibility. Your heart needs to be seen to feel alive.',
+    Virgo: 'Your soul finds peace through usefulness and precision. Service and discernment are your emotional language.',
+    Libra: 'Your soul is wired for beauty, balance and partnership. You thrive emotionally when relationships feel fair.',
+    Scorpio: 'Your soul goes deep or nowhere. Emotional intensity is not your problem — it\'s your power.',
+    Sagittarius: 'Your soul needs philosophical freedom and meaning. Without a big vision, your emotional world goes flat.',
+    Capricorn: 'Your soul is disciplined and private. You build from the inside — emotional mastery is your life\'s work.',
+    Aquarius: 'Your soul is ahead of its time. You feel through ideas, communities and collective vision.',
+    Pisces: 'Your soul is a universal receiver. You feel everything — this is your gift and your wound.'
+  };
+  return meanings[m.sign] || 'Your soul\'s emotional home — the foundation of how you move through the world.';
+}
+
+function pofMeaning(p) {
+  if (!p) return 'Innate talents pointing to worldly success — calculated from your Ascendant, Moon and Sun.';
+  const hm = {
+    1: 'Fortune flows when you lead authentically and express your true self without apology.',
+    2: 'Fortune flows through your personal talents and self-worth — own your value.',
+    3: 'Fortune flows through communication, writing, teaching and local connections.',
+    4: 'Fortune flows through home, family, ancestral work and private-to-public expression.',
+    5: 'Fortune flows through creativity, self-expression, performance and joyful risk.',
+    6: 'Fortune flows through sacred daily work, service, health and devoted craft.',
+    7: 'Fortune flows through partnerships, collaboration and your gift for mediation.',
+    8: 'Fortune flows through deep research, transformation work and shared resources.',
+    9: 'Fortune flows through teaching, philosophy, travel and expanding worldviews.',
+    10: 'Fortune flows through your public role, leadership and long-term reputation.',
+    11: 'Fortune flows through communities, networks and bold collective visions.',
+    12: 'Fortune flows through spiritual work, behind-the-scenes service and solitude.'
+  };
+  return hm[p.house] || 'Your personal path to worldly success through innate natural talent.';
+}
+
+function pofDetailMeaning(p) {
+  if (!p) return '';
+  const signMeanings = {
+    Aries: 'Your fortune is ignited by courage, direct action and authentic self-expression. The world rewards you when you go first.',
+    Taurus: 'Your fortune is activated by patience, sensory connection and grounded persistence. Wealth comes through what is real and lasting.',
+    Gemini: 'Your fortune moves through words, ideas and connecting dots others miss. Multiple streams are your natural design.',
+    Cancer: 'Your fortune flows when you nurture, protect and create safe emotional containers for others.',
+    Leo: 'Your fortune is activated by creative boldness and genuine self-expression. The world rewards your light.',
+    Virgo: 'Your fortune comes through precision, service and your extraordinary eye for what needs to be refined.',
+    Libra: 'Your fortune moves through beauty, partnership and your ability to create harmony where there was friction.',
+    Scorpio: 'Your fortune flows through depth, research and your fearless willingness to go where others won\'t.',
+    Sagittarius: 'Your fortune is activated by philosophy, teaching and expanding what\'s possible for yourself and others.',
+    Capricorn: 'Your fortune comes through disciplined, long-term building. What you construct with integrity lasts.',
+    Aquarius: 'Your fortune flows through innovation, community and your vision for what hasn\'t been built yet.',
+    Pisces: 'Your fortune moves through imagination, compassion and work that serves something beyond yourself.'
+  };
+  return signMeanings[p.sign] || 'Your Part of Fortune reveals where innate talent meets worldly opportunity.';
+}
+
+function jupiterMeaning(j) {
+  if (!j) return 'Where your soul expands and abundance grows most naturally.';
+  const m = {
+    Aries: 'You expand by going first. Courage and initiation are your abundance activators.',
+    Taurus: 'You expand through beauty, patience and material mastery. Abundance is earned and savoured.',
+    Gemini: 'You expand through learning, teaching and the free exchange of ideas.',
+    Cancer: 'You expand through emotional wisdom, family and creating secure spaces for others.',
+    Leo: 'You expand through creative self-expression and inspiring others with your vision.',
+    Virgo: 'You expand through discernment, practical service and perfecting your craft.',
+    Libra: 'You expand through partnership, beauty and creating balance in the world.',
+    Scorpio: 'You expand through transformation, depth and fearless investigation.',
+    Sagittarius: 'You expand through philosophy, teaching and following your truth across borders.',
+    Capricorn: 'You expand through structure, earned authority and long-view ambition.',
+    Aquarius: 'You expand through innovation, collective vision and freedom from convention.',
+    Pisces: 'You expand through compassion, spirituality and dissolving into something greater.'
+  };
+  return m[j.sign] || 'Your expansion signature — where life grows biggest and most naturally.';
+}
+
+function venusMeaning(v) {
+  if (!v) return 'How you attract love, beauty and resources into your life.';
+  const m = {
+    Aries: 'You attract through directness, passion and the electric spark of new beginnings.',
+    Taurus: 'You attract through sensuality, reliability and the quiet magnetism of someone who knows their worth.',
+    Gemini: 'You attract through wit, curiosity and the ability to be genuinely fascinating.',
+    Cancer: 'You attract through nurturing, emotional depth and the safety of your presence.',
+    Leo: 'You attract through warmth, generosity and radiant creative expression.',
+    Virgo: 'You attract through care, precision and the power of showing up with full devotion.',
+    Libra: 'You attract through beauty, fairness and effortless relational grace.',
+    Scorpio: 'You attract through magnetic intensity, mystery and the promise of transformation.',
+    Sagittarius: 'You attract through freedom, philosophy and the electricity of an expanded life.',
+    Capricorn: 'You attract through steadiness, ambition and the deep attractiveness of someone going somewhere.',
+    Aquarius: 'You attract through originality, vision and your refusal to be ordinary.',
+    Pisces: 'You attract through empathy, creativity and the otherworldly quality of your presence.'
+  };
+  return m[v.sign] || 'Your love and attraction signature.';
+}
+
+function mcMeaning(mc) {
+  if (!mc) return 'Your public legacy and the mark you leave on the world.';
+  const m = {
+    Aries: 'You are here to be seen as a pioneer — the one who arrived first and made the path.',
+    Taurus: 'You are here to build something of lasting value and beauty that outlives you.',
+    Gemini: 'You are here to communicate, teach and connect — your words are your legacy.',
+    Cancer: 'You are here to nurture, protect and create emotional safety at scale.',
+    Leo: 'You are here to be seen as a creative force — your visibility is your service.',
+    Virgo: 'You are here to serve through precision, healing and devoted practical mastery.',
+    Libra: 'You are here to create beauty, justice and balance in your public domain.',
+    Scorpio: 'You are here to transform — your public work deals in depth, power and rebirth.',
+    Sagittarius: 'You are here to teach, philosophise and expand the world\'s horizon.',
+    Capricorn: 'You are here to build lasting structures of authority and integrity.',
+    Aquarius: 'You are here to innovate, disrupt and show the world what isn\'t built yet.',
+    Pisces: 'You are here to dissolve, heal and bring the invisible into visible form.'
+  };
+  return m[mc.sign] || 'Your public legacy and vocation signature.';
+}
+
+// ===================================
+// PURPOSE CODE
+// ===================================
+function buildPurposeCode() {
+  const p = SVX.placements;
+  const bd = SVX.birthData;
+  if (!p) return;
+
+  document.getElementById('code-no-chart').style.display = 'none';
+  document.getElementById('code-content').style.display = 'block';
+  document.getElementById('code-title').textContent = bd.name ? `${bd.name}'s sovereign blueprint` : 'Your sovereign blueprint';
+
+  const moonSign = p.moon?.sign || '?';
+  const moonHouse = p.moon?.house || '?';
+  const mcSign = p.mc?.sign || '?';
+  const jupSign = p.jupiter?.sign || '?';
+  const jupHouse = p.jupiter?.house || '?';
+  const ascSign = p.asc?.sign || '?';
+  const nodeSign = p.northNode?.sign || '?';
+  const nodeHouse = p.northNode?.house || '?';
+
+  // Purpose tab
+  document.getElementById('t-purpose').innerHTML = `
+    <div class="insight-block">
+      <div class="ib-label">Moon in ${moonSign} · ${moonHouse}${ordinal(moonHouse)} House</div>
+      <div class="ib-title">${moonSoulTitle(moonSign)}</div>
+      <div class="ib-text">${moonSoulText(moonSign, moonHouse)}</div>
+    </div>
+    <div class="divider"></div>
+    <div class="insight-block">
+      <div class="ib-label">MC in ${mcSign} · Jupiter in ${jupSign} ${jupHouse}${ordinal(jupHouse)} House</div>
+      <div class="ib-title">${mcJupiterTitle(mcSign, jupSign)}</div>
+      <div class="ib-text">${mcJupiterText(mcSign, jupSign, jupHouse)}</div>
+    </div>
+    <div class="divider"></div>
+    <div class="insight-block">
+      <div class="ib-label">North Node in ${nodeSign} · ${nodeHouse}${ordinal(nodeHouse)} House · Soul direction</div>
+      <div class="ib-title">Your growth edge this lifetime</div>
+      <div class="ib-text">${northNodeText(nodeSign, nodeHouse, moonSign)}</div>
+    </div>`;
+
+  // Money flow tab
+  document.getElementById('t-money').innerHTML = `
+    <div style="margin-bottom:12px;font-size:13px;color:var(--text2);line-height:1.7">Your Moon doesn't just hold your emotions — it holds the blueprint for how money moves through your life. The sign and house of your Moon reveals the emotional conditions under which abundance flows freely, and the patterns that block it.</div>
+    <div class="card" style="background:var(--bg4);border:0.5px solid var(--border)">
+      ${moonMoneyFlow(moonSign, moonHouse)}
+    </div>`;
+
+  // Soul contracts tab
+  document.getElementById('t-soul').innerHTML = `
+    <div class="insight-block">
+      <div class="ib-label">Juno · ${p.juno ? `${p.juno.sign} ${p.juno.house}${ordinal(p.juno.house)} House` : 'Soul contract signature'}</div>
+      <div class="ib-title">${junoTitle(p.juno)}</div>
+      <div class="ib-text">${junoText(p.juno)}</div>
+    </div>
+    <div class="divider"></div>
+    <div class="insight-block">
+      <div class="ib-label">Venus in ${p.venus?.sign || '?'} · ${p.venus?.house || '?'}${ordinal(p.venus?.house || 1)} House</div>
+      <div class="ib-title">How love arrives in your life</div>
+      <div class="ib-text">${venusLoveText(p.venus)}</div>
+    </div>`;
+
+  // Legacy tab
+  document.getElementById('t-legacy').innerHTML = `
+    <div class="insight-block">
+      <div class="ib-label">MC in ${mcSign} · 10th House</div>
+      <div class="ib-title">${legacyTitle(mcSign)}</div>
+      <div class="ib-text">${legacyText(mcSign)}</div>
+    </div>
+    <div class="divider"></div>
+    <div class="insight-block">
+      <div class="ib-label">11th House in ${p.house11sign} · Sovereign community</div>
+      <div class="ib-title">The tribe you are here to build</div>
+      <div class="ib-text">${house11Text(p.house11sign)}</div>
+    </div>`;
+
+  // Presets for AI
+  const presets = [
+    { label: 'My soul purpose', q: `What is my soul's purpose this lifetime based on my Moon in ${moonSign} in the ${moonHouse}${ordinal(moonHouse)} house, my MC in ${mcSign}, and my North Node in ${nodeSign}?` },
+    { label: 'Moon + money', q: `How does my Moon in ${moonSign} in the ${moonHouse}${ordinal(moonHouse)} house shape how money flows through my life?` },
+    { label: 'My legacy path', q: `With my MC in ${mcSign} and Jupiter in ${jupSign} in the ${jupHouse}${ordinal(jupHouse)} house, what is my public legacy path?` },
+    { label: 'Growth edge', q: `My North Node is in ${nodeSign} in the ${nodeHouse}${ordinal(nodeHouse)} house. What is my soul's growth edge this lifetime?` },
+  ];
+  document.getElementById('purpose-presets').innerHTML = presets.map(pr =>
+    `<button class="ai-preset" onclick="document.getElementById('purpose-prompt').value=\`${pr.q}\`">${pr.label}</button>`
+  ).join('');
+}
+
+// ===================================
+// SOUL TEXT GENERATORS (SVX voice)
+// ===================================
+function moonSoulTitle(sign) {
+  const t = {
+    Aries:'The Soul Who Burns to Begin', Taurus:'The Soul Who Builds in Silence', Gemini:'The Soul Who Thinks in Bridges',
+    Cancer:'The Soul Who Holds Everything', Leo:'The Soul Who Shines by Being Real', Virgo:'The Soul Who Serves with Precision',
+    Libra:'The Soul Who Creates Beauty from Chaos', Scorpio:'The Soul Who Goes Where Others Won\'t', Sagittarius:'The Soul Who Travels Toward Truth',
+    Capricorn:'The Soul Who Earns Everything Twice', Aquarius:'The Soul Who Arrived Ahead of Time', Pisces:'The Soul Who Feels the Collective'
+  };
+  return t[sign] || 'The Sovereign Soul';
+}
+
+function moonSoulText(sign, house) {
+  const base = {
+    Aries:'Your soul is wired for emotional courage. You feel first, think later, and the world needs that — someone who moves before the path is paved. Your purpose involves initiating things that require that particular brand of fearlessness. The challenge is learning that your sensitivity is not weakness. It\'s the fuel.',
+    Taurus:'Your soul is wired for beauty and permanence. You are here to build things that last — in relationships, in work, in the physical world. Your emotions are slow and steady like the earth itself, and this is your superpower. When you feel safe, you create extraordinary things.',
+    Gemini:'Your soul is wired for connection through thought. You are here to be the bridge between ideas, people and worlds that wouldn\'t otherwise meet. Your emotional wellbeing depends on constant intellectual stimulation. When your mind is alive, your soul is alive.',
+    Cancer:'Your soul is wired for emotional depth and ancestral healing. You carry a lot — your own feelings and everyone else\'s. Your purpose involves creating safety for others: emotional, physical, psychic. The work is learning that your depth is not a burden to manage but a gift to share.',
+    Leo:'Your soul is wired to shine. Not for ego — for the permission it gives others to do the same. You are here to create, to express, to lead from a place of genuine warmth. Your purpose is deeply tied to visibility, and the work is learning that your light serves others when you stop dimming it.',
+    Virgo:'Your soul is wired for service through precision. You are here to make things better — more whole, more functional, more healed. Your emotional wellbeing comes from useful work and from feeling genuinely needed. The shadow is perfectionism that paralyses. The gift is devotion that transforms.',
+    Libra:'Your soul is wired for beauty and fairness. You are here to create harmony where there is friction, to bring aesthetic grace to the world and to build partnerships that are genuinely equal. Your emotional world hinges on balance — when your relationships are fair, your whole life flows.',
+    Scorpio:'Your soul is wired to go deep. You are not here for the surface of anything. Your purpose involves transformation — yours, and then others\'. You can hold darkness without being destroyed by it, and this is the rarest gift. The work is learning to trust that intensity is your access point, not your problem.',
+    Sagittarius:'Your soul is wired for freedom and meaning. You are here to seek truth and share it. Your emotional world depends on a horizon — something to move toward, something to believe in. When your life has philosophical grounding and genuine adventure, you flourish.',
+    Capricorn:'Your soul is wired for mastery through patience. You are here to build — slowly, solidly, with integrity. Your emotional security comes from having concrete goals and making measurable progress. The world receives you as someone who can be trusted with responsibility.',
+    Aquarius:'Your soul is wired for the future. You are here to imagine what hasn\'t been built yet and to find the communities that can help build it. Your emotional world is deeply tied to collective belonging. When you find your tribe, everything opens.',
+    Pisces:'Your soul is wired to receive the frequency of the collective. You feel what others don\'t even register yet. Your purpose involves healing, art, spiritual service and translating the invisible into the visible. The work is learning that your sensitivity is not a flaw to overcome — it\'s the instrument itself.'
+  };
+  const houseAdd = {
+    1:'In the 1st house, this plays out through your very presence — your soul\'s intention is written on your body and in the first impression you make.',
+    2:'In the 2nd house, this shows up through your relationship with money and self-worth — abundance follows emotional alignment.',
+    3:'In the 3rd house, your soul\'s work happens through words, local connections and the daily stories you tell.',
+    4:'In the 4th house, this is a private, ancestral journey — the deepest work happens in sanctuary.',
+    5:'In the 5th house, your soul expresses through creative joy and the courageous act of being seen playing.',
+    6:'In the 6th house, this shows up through daily ritual and sacred work — the extraordinary hides in the ordinary.',
+    7:'In the 7th house, your soul\'s growth happens through partnership and what mirrors you.',
+    8:'In the 8th house, this is shadow work — profound transformation through what you\'d rather not look at.',
+    9:'In the 9th house, your soul expands through philosophy, travel and the perpetual student-teacher dynamic.',
+    10:'In the 10th house, this is very public — your emotional world and your vocation are the same thing.',
+    11:'In the 11th house, your soul\'s purpose flowers within community and collective vision.',
+    12:'In the 12th house, this is the most private, spiritual placement — your soul works in the invisible.'
+  };
+  return (base[sign] || '') + ' ' + (houseAdd[house] || '');
+}
+
+function mcJupiterTitle(mc, jup) { return `The soul came to be seen as a ${mc === jup ? 'pure ' : ''}${MC_TITLES[mc] || 'sovereign authority'}`; }
+const MC_TITLES = { Aries:'Trailblazer', Taurus:'Builder of Beautiful Structures', Gemini:'Master Communicator', Cancer:'Keeper and Nurturer', Leo:'Creative Visionary', Virgo:'Devoted Craftsperson', Libra:'Architect of Harmony', Scorpio:'Transformer and Depth Keeper', Sagittarius:'Visionary Teacher', Capricorn:'Architect of Legacy', Aquarius:'Revolutionary Innovator', Pisces:'Bridge Between Worlds' };
+function mcJupiterText(mc, jup, jupH) { return `Your MC in ${mc} defines how the world will ultimately receive you — the mark you leave behind. Jupiter in ${jup} in the ${jupH}${ordinal(jupH)} house is your expansion engine: this is where life grows biggest, where opportunities compound and where your soul naturally flourishes. The interplay between these two is your public destiny code. When your Jupiter expansion is channelled deliberately into your MC direction, your legacy becomes something real and lasting — not just potential.`; }
+function northNodeText(sign, house, moonSign) {
+  return `Your North Node in ${sign} in the ${house}${ordinal(house)} house is the direction your soul is stretching toward this lifetime. Everything about ${moonSign} — the comfort zones, the old patterns, the deeply familiar — that is where you came from. The North Node is the unfamiliar territory that will actually set you free. It doesn't mean abandoning who you are. It means expanding into who you are becoming. Every time you choose ${sign} energy over old default patterns, you are living your purpose.`;
+}
+
+function moonMoneyFlow(sign, house) {
+  const flows = {
+    Aries:`<div class="mf-row"><div class="mf-dot">🔥</div><div><div class="mf-label">Money follows your courage</div><div class="mf-text">Income activates when you lead without waiting for permission. The more you initiate before the conditions are perfect, the more your financial world opens.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">⚡</div><div><div class="mf-label">Anger is a money signal</div><div class="mf-text">When you feel frustrated or blocked, that\'s often creative fire with nowhere to go. Channel it into a new project, not into conflict.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: needing to be right</div><div class="mf-text">When ego needs to win an argument more than it needs to grow a business, money stalls. The invitation is to lead with intention rather than reaction.</div></div></div>`,
+    Taurus:`<div class="mf-row"><div class="mf-dot">🌿</div><div><div class="mf-label">Money grows slowly and permanently</div><div class="mf-text">Your financial nature is not quick wins — it\'s compound growth. Every consistent act of value you create builds something that lasts.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">✨</div><div><div class="mf-label">Beauty is your business language</div><div class="mf-text">Aesthetics, sensory quality and physical craft carry genuine financial weight for you. Environments that feel good literally make you more productive and magnetic.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: hoarding vs circulating</div><div class="mf-text">When fear makes you grip resources too tightly, flow stops. The invitation is to trust that releasing energy creates more of it.</div></div></div>`,
+    Gemini:`<div class="mf-row"><div class="mf-dot">💬</div><div><div class="mf-label">Your words are your income engine</div><div class="mf-text">Writing, speaking, teaching, content — these are not side hustles for you. They are the primary channel through which your value moves into the world.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🔀</div><div><div class="mf-label">Multiple streams are your design</div><div class="mf-text">A Gemini Moon trying to stick to one income source will eventually feel trapped. Diversify intelligently — curiosity is your compass.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: scattered energy</div><div class="mf-text">When too many ideas compete, none of them land. The invitation is to complete one thing fully before beginning the next.</div></div></div>`,
+    Cancer:`<div class="mf-row"><div class="mf-dot">🏡</div><div><div class="mf-label">Safety and security drive earning</div><div class="mf-text">You earn best when you feel emotionally secure and when the work genuinely protects or nurtures others. Abstract work without emotional meaning drains you.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">💧</div><div><div class="mf-label">Ancestral patterns show up in finances</div><div class="mf-text">Your money story is connected to your family\'s money story. Identifying the inherited beliefs about wealth is one of the most profitable things you can do.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: over-giving</div><div class="mf-text">When care for others consistently comes at the cost of your own financial wellbeing, the soul is out of balance. Receiving is as important as giving.</div></div></div>`,
+    Leo:`<div class="mf-row"><div class="mf-dot">☀</div><div><div class="mf-label">Visibility is your income activator</div><div class="mf-text">Every time you make yourself smaller — hide your work, discount your worth, downplay your gifts — your income reflects it. Your light is not arrogance. It\'s the product.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🎨</div><div><div class="mf-label">Creative expression generates wealth</div><div class="mf-text">Work that allows genuine self-expression earns more and feels lighter. Work that requires you to suppress your creativity drains you financially and emotionally.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: performing vs being</div><div class="mf-text">When the performance is disconnected from genuine feeling, the magnetism drops. The invitation is to let the real version of you show up — that\'s what people actually pay for.</div></div></div>`,
+    Pisces:`<div class="mf-row"><div class="mf-dot">💧</div><div><div class="mf-label">Money follows feeling, always</div><div class="mf-text">For you more than almost any other Moon, financial flow is directly tied to soul alignment. When the work feels deeply meaningful, money appears. When it doesn\'t, it dries up.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🌊</div><div><div class="mf-label">The invisible work is the real work</div><div class="mf-text">The income is not always visible in the moment it\'s being built. Trust the process — your soul is working in dimensions that don\'t always show up on a spreadsheet immediately.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🛑</div><div><div class="mf-label">Block: boundary dissolution</div><div class="mf-text">Giving too much, undercharging, confusion about your own value — these are the Pisces Moon wealth shadows. The invitation is to discern between compassion and self-sacrifice.</div></div></div>`,
+  };
+  const generic = `<div class="mf-row"><div class="mf-dot">💫</div><div><div class="mf-label">Emotional alignment unlocks income</div><div class="mf-text">Your Moon in ${sign} means money flows most freely when your emotional life and your work life are pointing in the same direction.</div></div></div>
+    <div class="mf-row"><div class="mf-dot">🌙</div><div><div class="mf-label">The ${house}${ordinal(house)} house shapes how this flows</div><div class="mf-text">With your Moon in the ${house}${ordinal(house)} house, the arena of ${house}${ordinal(house)} house themes — ${houseTheme(house)} — is where your emotional-financial intelligence is most alive.</div></div></div>`;
+  return flows[sign] || generic;
+}
+
+function houseTheme(h) {
+  const t = {1:'identity and self-expression',2:'personal resources and self-worth',3:'communication and local connections',4:'home, family and private sanctuary',5:'creativity and joyful risk',6:'daily work and service',7:'partnership and collaboration',8:'shared resources and transformation',9:'philosophy, travel and higher learning',10:'public vocation and reputation',11:'community, networks and collective vision',12:'spiritual retreat and invisible service'};
+  return t[h] || 'your life experience';
+}
+
+function junoTitle(j) { if (!j) return 'Your soul contract signature'; const t = {Aries:'The soul seeks a partner who initiates life alongside them',Taurus:'The soul seeks a partner who makes the world more beautiful and secure',Gemini:'The soul seeks a partner who never stops being interesting',Cancer:'The soul seeks a partner who is also a home',Leo:'The soul seeks a partner who sees and celebrates who they really are',Virgo:'The soul seeks a partner who shows love through devoted service',Libra:'The soul seeks a partner who represents the other half of their aesthetic world',Scorpio:'The soul seeks a partner who can go all the way to the bottom together',Sagittarius:'The soul seeks a partner who expands their world and their mind',Capricorn:'The soul seeks a partner who builds a life alongside them',Aquarius:'The soul seeks a partner who is also a revolutionary',Pisces:'The soul seeks a partner who exists on the same spiritual frequency'}; return t[j.sign] || 'Your soul contract signature'; }
+function junoText(j) { if (!j) return 'Juno represents your soul\'s deepest partnership agreements — the qualities and themes that show up in your most significant unions.'; return `Juno in ${j.sign} in the ${j.house}${ordinal(j.house)} house: this is the signature of your soul contracts. The kind of partner who activates your deepest growth will carry these themes. This placement also reveals the karma you\'re working through in partnership — the patterns you\'re here to evolve beyond, and the love that becomes possible when you do.`; }
+function venusLoveText(v) { if (!v) return 'Venus shows how you attract and experience love — the aesthetic and relational signature of your heart.'; return `With Venus in ${v.sign} in your ${v.house}${ordinal(v.house)} house, love doesn\'t arrive through force — it arrives through magnetic alignment. This placement shows what you genuinely value, what makes you feel beautiful, and the conditions under which your heart opens fully. It also shows how you attract resources, opportunities and people who are genuinely aligned with your soul.`; }
+function legacyTitle(mc) { const t = {Aries:'Built to pioneer something that changes the rules',Taurus:'Built to create something of lasting beauty and permanence',Gemini:'Built to communicate truths the world needs to hear',Cancer:'Built to nurture and protect at scale',Leo:'Built to create and to be genuinely, visibly seen',Virgo:'Built to heal and serve through exquisite precision',Libra:'Built to bring beauty and balance to the public world',Scorpio:'Built to transform — yourself and everything you touch',Sagittarius:'Built to teach, inspire and expand the possible',Capricorn:'Built to construct a legacy that outlasts this lifetime',Aquarius:'Built to imagine and build what hasn\'t existed yet',Pisces:'Built to dissolve the boundaries between the sacred and the everyday'}; return t[mc] || 'Built to leave a sovereign mark'; }
+function legacyText(mc) { return `Your ${mc} MC is the public face of your soul\'s mission. This is how the world will ultimately recognise your contribution — the role you step into fully when you stop hesitating. Every time you work in alignment with this energy, you are building toward the legacy that is specifically yours to leave. It doesn\'t have to be enormous. It has to be true.`; }
+function house11Text(sign) { const t = {Aries:'Your community is made of pioneers. You often arrive first — your boldness is the invitation for others to be bold.',Taurus:'Your community is built on shared values and real-world creation. You attract people who build things that last.',Gemini:'Your community is a network of curious minds. Connection flows through ideas, information and intellectual exchange.',Cancer:'Your community is a family you chose. You create emotional safety within groups.',Leo:'Your community gathers around creative vision. You attract people who want to be seen and celebrated.',Virgo:'Your community serves a shared purpose. The most meaningful connections come through devotion to a common work.',Libra:'Your community is built on beauty and balanced exchange. Collaboration is your natural state.',Scorpio:'Your community goes deep. Surface connections don\'t interest you — your tribe bonds through transformation.',Sagittarius:'Your community spans the world and the philosophical spectrum. Freedom and expansion are shared values.',Capricorn:'Your community is built on ambition and shared goals. The connections that last are the ones with something real to show for them.',Aquarius:'Your community is ahead of its time. You attract visionaries, innovators and people who refuse to accept how things have always been done.',Pisces:'Your community is a spiritual family. The deepest connections form through shared sensitivity, creativity and invisible knowing.'}; return t[sign] || `Your 11th house in ${sign} defines the kind of community your soul is here to build and belong to.`; }
+
+// ===================================
+// WEALTH AXIS
+// ===================================
+function buildWealthAxis() {
+  const p = SVX.placements;
+  if (!p) return;
+  document.getElementById('wealth-no-chart').style.display = 'none';
+  document.getElementById('wealth-content').style.display = 'block';
+
+  document.getElementById('wealth-axis-grid').innerHTML = `
+    <div class="axis-card">
+      <div class="axis-num">2nd</div>
+      <div class="axis-label">Income</div>
+      <div class="axis-sign">${p.house2sign}</div>
+      <div class="axis-desc">${house2short(p.house2sign)}</div>
+    </div>
+    <div class="axis-card" style="background:rgba(200,134,10,.06);border-color:var(--border2)">
+      <div class="axis-num">8th</div>
+      <div class="axis-label">Transform</div>
+      <div class="axis-sign">${p.house8sign}</div>
+      <div class="axis-desc">${house8short(p.house8sign)}</div>
+    </div>
+    <div class="axis-card">
+      <div class="axis-num">11th</div>
+      <div class="axis-label">Vision</div>
+      <div class="axis-sign">${p.house11sign}</div>
+      <div class="axis-desc">${house11short(p.house11sign)}</div>
+    </div>`;
+
+  const pof = p.pof;
+  const moon = p.moon;
+  document.getElementById('wealth-depth').innerHTML = `
+    <div class="card">
+      <div class="ct">2nd House in ${p.house2sign} · Your income channel</div>
+      <div class="ib-text">${house2deep(p.house2sign)}</div>
+    </div>
+    <div class="card">
+      <div class="ct">8th House in ${p.house8sign} · Your wealth transformation zone</div>
+      <div class="ib-text">${house8deep(p.house8sign)}</div>
+    </div>
+    <div class="card">
+      <div class="ct">11th House in ${p.house11sign} · Your community income signature</div>
+      <div class="ib-text">${house11wealthDeep(p.house11sign)}</div>
+    </div>
+    ${pof ? `<div class="card">
+      <div class="ct">Part of Fortune in ${pof.sign} · ${pof.house}${ordinal(pof.house)} House</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--text);margin-bottom:6px">${pofDetailMeaning(pof)}</div>
+      <div class="ib-text" style="font-size:12px">${pofHouseDeep(pof)}</div>
+    </div>` : ''}`;
+
+  // Wealth AI presets
+  const wp = [
+    { label: 'Income channel', q: `With my 2nd house in ${p.house2sign} and Part of Fortune in ${pof?.sign || '?'} in the ${pof?.house || '?'}${ordinal(pof?.house || 1)} house, what is my primary income channel?` },
+    { label: 'Wealth blocks', q: `What are my deepest wealth blocks based on my 8th house in ${p.house8sign} and my Moon in ${moon?.sign || '?'}?` },
+    { label: 'Community income', q: `My 11th house is in ${p.house11sign}. How does my community and vision translate into income?` },
+    { label: 'Full wealth code', q: `Give me my complete sovereign wealth code based on my Moon in ${moon?.sign || '?'} ${moon?.house || '?'}${ordinal(moon?.house || 1)} house, 2nd in ${p.house2sign}, 8th in ${p.house8sign}, 11th in ${p.house11sign}, and Part of Fortune in ${pof?.sign || '?'} ${pof?.house || '?'}${ordinal(pof?.house || 1)} house.` },
+  ];
+  document.getElementById('wealth-presets').innerHTML = wp.map(pr =>
+    `<button class="ai-preset" onclick="document.getElementById('wealth-prompt').value=\`${pr.q}\`">${pr.label}</button>`
+  ).join('');
+}
+
+function house2short(s) { const t = {Aries:'Earn through bold initiation',Taurus:'Earn through patience and craft',Gemini:'Earn through words and ideas',Cancer:'Earn through nurturing and care',Leo:'Earn through creativity and visibility',Virgo:'Earn through skilled service',Libra:'Earn through beauty and partnership',Scorpio:'Earn through depth and research',Sagittarius:'Earn through teaching and expansion',Capricorn:'Earn through mastery and authority',Aquarius:'Earn through innovation',Pisces:'Earn through compassion and art'}; return t[s] || 'Your personal income channel.'; }
+function house8short(s) { const t = {Aries:'Belief block: fear of being too much',Taurus:'Belief block: scarcity around security',Gemini:'Belief block: inconsistency in value',Cancer:'Belief block: inherited family patterns',Leo:'Belief block: fear of the spotlight',Virgo:'Belief block: unworthiness through imperfection',Libra:'Belief block: fairness as an excuse',Scorpio:'Belief block: power and control around money',Sagittarius:'Belief block: philosophical limits on receiving',Capricorn:'Belief block: only hard work earns wealth',Aquarius:'Belief block: money is not spiritual',Pisces:'Belief block: dissolution of boundaries around value'}; return t[s] || 'Your wealth transformation zone.'; }
+function house11short(s) { const t = {Aries:'Leads communities into being',Taurus:'Builds lasting networks of value',Gemini:'Connects worlds through ideas',Cancer:'Creates emotional family-communities',Leo:'Inspires communities through creative vision',Virgo:'Serves communities through useful work',Libra:'Builds through beauty and partnership',Scorpio:'Bonds through shared transformation',Sagittarius:'Unites through philosophy and adventure',Capricorn:'Builds high-integrity goal-aligned networks',Aquarius:'Pioneers future-focused collectives',Pisces:'Creates spiritual and creative communities'}; return t[s] || 'Your community income channel.'; }
+function house2deep(s) { const t = {Gemini:'Your income flows through the exchange of ideas, information and words. Writing, speaking, teaching, content creation — these are not adjacent to your main work, they are the main work. Multiple income streams are native to this placement, not a sign of instability. Follow Mercury\'s placement in your chart to find where and how your communication gifts earn most effectively.',Scorpio:'Your income flows through depth, investigation and the courage to go where others won\'t. Research, psychology, transformation work, financial analysis, crisis management — these suit the Scorpio 2nd house signature. The deeper you go, the more you\'re worth.',Aries:'Your income flows through initiation and courage. You earn when you lead — not follow. Pioneer roles, self-employment and first-mover positions suit this placement. The challenge is impulsiveness around financial decisions.',Taurus:'Your income flows through patience, craft and your natural affinity for the physical world. Work that builds slowly and solidly plays to your financial strengths. You have a natural ability to hold value and not scatter it.',Cancer:'Your income flows through care, nurturing and emotional intelligence. Roles that involve protecting, feeding or sheltering others in any domain are financially rewarding. The 4th-house ruler connection means home-based income is often a strong thread.',Leo:'Your income flows through creative expression, visibility and your genuine ability to inspire others. You earn more when you\'re willing to be seen fully — the financial ceiling directly correlates to how visible you\'re willing to be.',Virgo:'Your income flows through precision, health-related work and devoted service to something that needs to be made better. Your ability to find the flaw in a plan and fix it is genuinely valuable and financially underappreciated by most Virgo 2nd house people.',Libra:'Your income flows through partnership, beauty and your ability to create balance in aesthetically and relationally complex environments. Design, mediation, collaboration and the arts all suit this placement.',Sagittarius:'Your income flows through knowledge, teaching and the expansion of what\'s possible. Publishing, education, travel-related work and philosophical or spiritual teaching are natural financial territories.',Capricorn:'Your income flows through mastery, earned authority and long-view strategy. You may take longer than others to reach financial stability, but what you build holds. Saturn as ruler means discipline pays.',Aquarius:'Your income flows through innovation, technology and collective vision. You earn when you\'re solving problems for groups, not just individuals. Unique or unconventional income streams are your natural territory.',Pisces:'Your income flows through imagination, compassion and the arts. Work that has spiritual or creative dimension earns most meaningfully. The challenge is clearly defining your financial boundaries — Pisces 2nd house can give too much.'}; return t[s] || `The 2nd house in ${s} reveals how your personal earning power is most naturally activated.`; }
+function house8deep(s) { return `Your 8th house in ${s} is where your deepest money psychology lives. This is the house of transformation, shared resources, and the emotional inheritance around wealth. The sign here reveals the nature of your financial shadow — the unconscious beliefs that either limit or amplify what you allow yourself to receive. The work of the 8th house is not strategy. It is the honest examination of what you believe about money at the root level.`; }
+function house11wealthDeep(s) { return `Your 11th house in ${s} describes how income flows through your communities, networks and collective vision. This is the house of groups, friends, organisations and the futures you can imagine. When your vision for a better world is connected to your work, the 11th house earns. When you are genuinely serving a community rather than performing for one, the financial return compounds in ways that linear thinking can\'t track.`; }
+function pofHouseDeep(pof) { const t = {1:'Leads to fortune through authentic presence and courageous self-expression.',2:'Leads to fortune through owning your self-worth and developing your personal talents.',3:'Leads to fortune through communication, local community and the exchange of knowledge.',4:'Leads to fortune through private, ancestral work that eventually becomes public.',5:'Leads to fortune through joyful creative risk and genuine self-expression.',6:'Leads to fortune through dedicated daily craft, health and service-oriented work.',7:'Leads to fortune through partnership, collaboration and your gift for making others feel seen.',8:'Leads to fortune through transformation work and the honest navigation of shared resources.',9:'Leads to fortune through teaching, travel and expanding the philosophical horizon.',10:'Leads to fortune through your public role, ambition and the reputation you deliberately build.',11:'Leads to fortune through community, collective vision and bold innovative networks.',12:'Leads to fortune through spiritual work, solitude and behind-the-scenes service.'}; return t[pof.house] || ''; }
+
+// ===================================
+// LUCKY DAYS
+// ===================================
+function buildLuckyDays() {
+  const p = SVX.placements;
+  if (!p) return;
+  document.getElementById('lucky-no-chart').style.display = 'none';
+  document.getElementById('lucky-content').style.display = 'block';
+
+  const moonSign = p.moon?.sign || '?';
+  const pofSign = p.pof?.sign || '?';
+  const pofHouse = p.pof?.house || '?';
+
+  document.getElementById('lucky-pof-note').innerHTML = `<strong style="font-size:9px;letter-spacing:1.5px;color:var(--gold)">YOUR FORTUNE WINDOWS ARE PERSONAL ✦</strong><br/>With your Moon in <strong style="color:var(--text2)">${moonSign}</strong> and your Part of Fortune in <strong style="color:var(--text2)">${pofSign} · ${pofHouse}${ordinal(pofHouse)} house</strong>, your luckiest moments happen when the sky's transiting PoF aspects your natal Moon by conjunction, trine or sextile. The windows below are calibrated to the current cycle.`;
+
+  document.getElementById('lucky-windows').innerHTML = `
+    <div class="al"><div class="adot low"></div><div><div class="atitle low">Apr 1–8 · Full Moon Libra window · passed</div><div class="adesc">Partnership and relationship themes were illuminated. Now in integration — absorb what surfaced.</div><span class="lbadge dim">Passed</span></div></div>
+    <div class="al"><div class="adot"></div><div><div class="atitle">Apr 9–10 · Today · Waning Capricorn</div><div class="adesc">Moon in Capricorn approaching Last Quarter. A good window for disciplined review of your purpose structures and tightening what you're committed to. Mars just entered Aries — use that ignition energy intentionally. Watch late afternoon: restlessness is asking to be channelled, not acted on impulsively.</div><span class="lbadge">✦ Action window</span></div></div>
+    <div class="al"><div class="adot low"></div><div><div class="atitle low">Apr 11–16 · Waning Crescent · sacred rest</div><div class="adesc">Low initiation window. This is integration time. Journal, clear, rest deeply. The Aries New Moon portal is coming — you want to arrive empty and clear, not depleted and scattered.</div><span class="lbadge dim">Rest, don't initiate</span></div></div>
+    <div class="al"><div class="adot peak"></div><div><div class="atitle">Apr 17 · New Moon in Aries 27° ✦ ✦ PEAK</div><div class="adesc">This is the most powerful reset day of April. The sky is completely fresh. Write your boldest, most specific, most soul-aligned intentions today — not wishes, declarations. Saturn in Aries is listening, which means vague intentions don't land. Be concrete. Be sovereign. This is your biggest fortune window of the month.</div><span class="lbadge peak">✦ ✦ Peak — New Moon portal</span></div></div>
+    <div class="al"><div class="adot"></div><div><div class="atitle">Apr 23–25 · First Quarter + Venus into Gemini</div><div class="adesc">Action phase. First Quarter is the moon saying: move on your seeds. Venus into Gemini on Apr 24 activates communication and multiple-stream energy. If your 2nd house or Mercury placement responds to Gemini, this window is particularly strong for income-generating visibility moves.</div><span class="lbadge">✦ Visibility + launch</span></div></div>
+    <div class="al"><div class="adot peak"></div><div><div class="atitle">May 1 · Full Moon in Scorpio 11° ✦ ✦</div><div class="adesc">The Scorpio Full Moon illuminates what has been hidden — in yourself, in partnerships, in the financial picture. This is a profound completion and revelation window. What gets illuminated now is meant to be acted on. For ${moonSign} Moons especially, this Full Moon carries particular resonance — water sign activation of your emotional intelligence is at peak.</div><span class="lbadge peak">✦ ✦ Soul fortune peak</span></div></div>`;
+}
+
+// ===================================
+// FREQ LABELS
+// ===================================
+function buildFreqLabels() {
+  const p = SVX.placements;
+  if (!p || !p.moon) return;
+  document.getElementById('freq-no-chart').style.display = 'none';
+  document.getElementById('freq-chart-label').style.display = 'block';
+  document.getElementById('freq-moon-label').textContent = `Your Moon in ${p.moon.sign} · Grounding and heart`;
+}
+
+// ===================================
+// PAYWALL & MEMBERSTACK SYSTEM
+// ===================================
+
+// Track free usage
+const SVX_FREE_LIMITS = { ai_readings: 1 };
+let freeUsage = JSON.parse(localStorage.getItem('svx_free_usage') || '{"ai_readings":0}');
+
+function saveFreeUsage() {
+  localStorage.setItem('svx_free_usage', JSON.stringify(freeUsage));
+}
+
+// Check if user is paid — Memberstack integration point
+async function checkMemberStatus() {
+  // DEV MODE: toggle SVX_DEV_PAID at top of file
+  if (SVX_DEV_MODE) {
+    if (SVX_DEV_PAID) {
+      grantSovereignAccess();
+    } else {
+      applyFreeAccess();
+    }
+    return;
+  }
+
+  // PRODUCTION: Memberstack check
+  // Uncomment when Memberstack is live:
+  /*
+  try {
+    const member = await window.$memberstackDom.getCurrentMember();
+    if (member?.data?.planConnections?.some(p => p.planId === 'SOVEREIGN_PLAN_ID')) {
+      grantSovereignAccess();
+    } else {
+      applyFreeAccess();
+    }
+  } catch(e) {
+    applyFreeAccess();
+  }
+  */
+  applyFreeAccess(); // fallback
+}
+
+function grantSovereignAccess() {
+  document.body.classList.add('svx-paid');
+  // Hide all upgrade prompts, show sovereign badge
+  document.querySelectorAll('.gate-overlay').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.gate-blur').forEach(el => {
+    el.classList.remove('gate-blur');
+    el.style.pointerEvents = '';
+  });
+}
+
+function applyFreeAccess() {
+  document.body.classList.remove('svx-paid');
+}
+
+// Modal open/close
+function openModal(source) {
+  document.getElementById('upgrade-modal').classList.remove('hidden');
+  // Could log source for analytics: console.log('Modal opened from:', source);
+}
+
+function closeModal() {
+  document.getElementById('upgrade-modal').classList.add('hidden');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('upgrade-modal')) closeModal();
+}
+
+// Stripe / Memberstack subscription trigger
+function startSubscription() {
+  if (SVX_DEV_MODE) {
+    // DEV: simulate subscription
+    alert('DEV MODE: In production, this opens Memberstack checkout for £14/month SVX Sovereign plan.\n\nTo go live:\n1. Add Memberstack script with your public key\n2. Replace startSubscription() with: window.$memberstackDom.openModal("SIGNUP")\n3. Set the paid plan to SOVEREIGN_PLAN_ID in your Memberstack dashboard');
+    closeModal();
+    return;
+  }
+  // PRODUCTION — Memberstack signup modal:
+  // window.$memberstackDom.openModal('SIGNUP', { planId: 'SOVEREIGN_PLAN_ID' });
+  // OR direct Stripe link:
+  // window.location.href = 'https://buy.stripe.com/YOUR_PAYMENT_LINK';
+}
+
+// Free tier AI limiter — wraps askClaude
+const _originalAskClaude = askClaude;
+window.askClaude = async function(type) {
+  if (document.body.classList.contains('svx-paid')) {
+    return _originalAskClaude(type);
+  }
+  // Free user — check limit
+  if (freeUsage.ai_readings >= SVX_FREE_LIMITS.ai_readings) {
+    openModal('ai-limit');
+    return;
+  }
+  freeUsage.ai_readings++;
+  saveFreeUsage();
+  // Show remaining count
+  if (freeUsage.ai_readings >= SVX_FREE_LIMITS.ai_readings) {
+    showFreeUsageWarning();
+  }
+  return _originalAskClaude(type);
+};
+
+function showFreeUsageWarning() {
+  const warn = document.createElement('div');
+  warn.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--bg4);border:0.5px solid var(--gold-border);border-radius:var(--radius);padding:12px 16px;font-size:12px;color:var(--text2);text-align:center;z-index:50;max-width:300px;box-shadow:0 4px 20px rgba(0,0,0,.5)';
+  warn.innerHTML = `<div style="color:var(--gold);font-weight:500;margin-bottom:4px">Free reading used ✦</div>You've used your free monthly reading. <a href="#" onclick="openModal('limit-warn');return false" style="color:var(--gold-bright)">Upgrade to SVX Sovereign</a> for unlimited access.`;
+  document.body.appendChild(warn);
+  setTimeout(() => warn.remove(), 6000);
+}
+
+// Daily note gate — for future backend integration
+function getDailyNote() {
+  if (!document.body.classList.contains('svx-paid')) {
+    openModal('daily-note');
+    return;
+  }
+  // PRODUCTION: fetch personalised daily note from your backend
+  // fetch('/api/daily-note?userId=...')
+}
+
+// Lucky day alert gate
+function enableLuckyAlerts() {
+  if (!document.body.classList.contains('svx-paid')) {
+    openModal('lucky-alerts');
+    return;
+  }
+  // PRODUCTION: register push notification with service worker
+  // navigator.serviceWorker.register('/sw.js').then(reg => reg.pushManager.subscribe(...))
+}
+
+// Monthly forecast gate
+function getMonthlyForecast() {
+  if (!document.body.classList.contains('svx-paid')) {
+    openModal('forecast');
+    return;
+  }
+  // PRODUCTION: generate and display monthly AI forecast
+}
+
+// Init on load
+document.addEventListener('DOMContentLoaded', () => {
+  checkMemberStatus();
+
+  // Add "Daily note" upsell to Today screen for free users
+  const todayScreen = document.getElementById('s-today');
+  if (todayScreen) {
+    const dailyNoteTeaser = document.createElement('div');
+    dailyNoteTeaser.className = 'ms-free-only';
+    dailyNoteTeaser.innerHTML = `
+      <div class="card" style="border-color:var(--gold-border);background:linear-gradient(135deg,var(--bg3),var(--bg4))">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:10px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Sovereign feature ✦</div>
+            <div style="font-size:14px;color:var(--text);font-weight:400;margin-bottom:3px">Daily note personalised to your chart</div>
+            <div style="font-size:11px;color:var(--text3);line-height:1.5">Every morning, SVX reads today's sky against your actual placements and delivers a note written just for you.</div>
+          </div>
+          <button onclick="openModal('daily-note-teaser')" style="flex-shrink:0;padding:8px 14px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:11px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;font-family:'Outfit',sans-serif;letter-spacing:.5px">Unlock ✦</button>
+        </div>
+      </div>`;
+    todayScreen.appendChild(dailyNoteTeaser);
+
+    // Add lucky alerts upsell
+    const alertTeaser = document.createElement('div');
+    alertTeaser.className = 'ms-free-only';
+    alertTeaser.innerHTML = `
+      <div class="card" style="border-color:var(--gold-border);background:linear-gradient(135deg,var(--bg3),var(--bg4))">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font-size:10px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Sovereign feature ✦</div>
+            <div style="font-size:14px;color:var(--text);font-weight:400;margin-bottom:3px">Lucky day push alerts</div>
+            <div style="font-size:11px;color:var(--text3);line-height:1.5">SVX notifies you the morning a fortune window opens — before you even check the app.</div>
+          </div>
+          <button onclick="openModal('alert-teaser')" style="flex-shrink:0;padding:8px 14px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:11px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;font-family:'Outfit',sans-serif;letter-spacing:.5px">Unlock ✦</button>
+        </div>
+      </div>`;
+    todayScreen.appendChild(alertTeaser);
+  }
+});
+
+function playF(id) {
+  const el = document.getElementById(id);
+  if (el.classList.contains('playing')) { el.classList.remove('playing'); }
+  else { document.querySelectorAll('.freq-c').forEach(f => f.classList.remove('playing')); el.classList.add('playing'); }
+}
+
+// ===================================
+// CLAUDE AI
+// ===================================
+const SVX_SYSTEM = `You are SVX — a celestial soul guide. You speak in modern, grounded, direct language. No jargon, no astrology textbook tone. You sound like the wisest, most tuned-in friend a person has — someone who sees their chart and speaks to the soul of it, not the mechanics.
+
+Your voice is:
+- Warm but precise — never vague
+- Modern everyday language — never archaic or overly mystical
+- Confident but not prescriptive — you offer insight, not commands
+- Grounded in real patterns — you name specific things, not generalities
+- Concise — 200 to 320 words, structured as: one clear soul insight → what that means practically → one soul invitation to close
+
+Never mention astrologers, methodologies, textbooks or how things are calculated.
+Never say "according to astrology" or "in astrology" — just speak directly.
+Never use words like "natal", "transit", "ephemeris", "heliocentic" — keep it plain.
+
+Write about the soul, purpose, money, legacy, relationships. Make every word earn its place.
+
+End every response with a single, specific soul invitation — a one-sentence action or reflection the person can act on today or this week.`;
+
+async function askClaude(type) {
+  const p = SVX.placements;
+  const bd = SVX.birthData;
+  const promptEl = document.getElementById(type + '-prompt');
+  const outputEl = document.getElementById(type + '-output');
+  const responseEl = document.getElementById(type + '-response');
+  const btn = document.getElementById(type + '-btn');
+
+  const prompt = promptEl.value.trim();
+  if (!prompt) { promptEl.style.borderColor = 'var(--gold-warm)'; setTimeout(() => promptEl.style.borderColor = '', 1500); return; }
+
+  // Build chart context
+  let chartContext = '';
+  if (p) {
+    chartContext = `\n\nThe person's actual calculated chart placements:\n` +
+      `Sun: ${p.sun?.sign || '?'} ${p.sun?.house || '?'}th house\n` +
+      `Moon: ${p.moon?.sign || '?'} ${p.moon?.house || '?'}th house\n` +
+      `Ascendant: ${p.asc?.sign || '?'}\n` +
+      `MC: ${p.mc?.sign || '?'}\n` +
+      `Mercury: ${p.mercury?.sign || '?'} ${p.mercury?.house || '?'}th house${p.mercury?.retro ? ' retrograde' : ''}\n` +
+      `Venus: ${p.venus?.sign || '?'} ${p.venus?.house || '?'}th house\n` +
+      `Mars: ${p.mars?.sign || '?'} ${p.mars?.house || '?'}th house\n` +
+      `Jupiter: ${p.jupiter?.sign || '?'} ${p.jupiter?.house || '?'}th house\n` +
+      `Saturn: ${p.saturn?.sign || '?'} ${p.saturn?.house || '?'}th house\n` +
+      `Pluto: ${p.pluto?.sign || '?'} ${p.pluto?.house || '?'}th house\n` +
+      `North Node: ${p.northNode?.sign || '?'} ${p.northNode?.house || '?'}th house\n` +
+      (p.juno ? `Juno: ${p.juno.sign} ${p.juno.house}th house\n` : '') +
+      `Part of Fortune: ${p.pof?.sign || '?'} ${p.pof?.house || '?'}th house (${p.pof?.dayChart ? 'day' : 'night'} chart)\n` +
+      `2nd House: ${p.house2sign}, 8th House: ${p.house8sign}, 11th House: ${p.house11sign}\n` +
+      (bd?.name ? `Name: ${bd.name}\n` : '') +
+      (bd ? `Born: ${bd.dy}/${bd.mo}/${bd.yr}, ${bd.city}` : '');
+  }
+
+  outputEl.classList.add('on');
+  responseEl.innerHTML = '<div class="thinking">SVX is reading your blueprint <span class="dots"><span></span><span></span><span></span></span></div>';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SVX_SYSTEM + chartContext,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    if (data.content?.[0]?.text) {
+      responseEl.textContent = data.content[0].text;
+    } else {
+      responseEl.textContent = 'SVX is momentarily unavailable. Please ensure your API connection is active and try again.';
+    }
+  } catch(err) {
+    responseEl.textContent = 'SVX couldn\'t connect right now. Please check your API key is active.';
+  }
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
